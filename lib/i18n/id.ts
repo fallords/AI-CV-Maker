@@ -19,9 +19,9 @@ const id: Dictionary = {
     menu: "Navigasi utama",
   },
   landing: {
-    title: "Tulis CV Anda, lalu unduh sebagai PDF A4",
+    title: "CV Anda tersusun rapi selagi Anda mengetik",
     subtitle:
-      "Isi formulirnya, dan pratinjau langsung menyusun CV Anda di halaman A4 selagi Anda mengetik. Jika sudah sesuai, unduh sebagai PDF, file Word, atau teks biasa.",
+      "Isi formulir sederhana, dan lihat isinya menjadi CV Anda di kertas A4, siap dikirim sebagai PDF, file Word, atau teks biasa.",
     ctaPrimary: "Buat CV gratis",
     ctaSecondary: "Lihat template",
     ctaContinue: "Lanjutkan dokumen yang tersimpan",
@@ -30,26 +30,21 @@ const id: Dictionary = {
       colour: "Warna",
       playAgain: "Putar lagi",
     },
+    factsTitle: "Catatan kecil",
     facts: [
-      { title: "Gratis, tanpa iklan", body: "Pembuat CV dan semua format unduhan bisa dipakai tanpa biaya. Tidak ada paket berbayar." },
-      { title: "Tanpa akun", body: "Buka Pembuat CV dan langsung mulai menulis. Tidak perlu mendaftar." },
-      {
-        title: "Tersimpan di browser ini",
-        body: "CV dan surat lamaran Anda tetap ada di perangkat Anda. Tidak ada yang diunggah ke server.",
-      },
-      {
-        title: "PDF, Word, atau teks biasa",
-        body: "PDF A4 berisi teks asli yang bisa dipilih, tanpa watermark. Tersedia juga file Word (.docx) dan teks biasa.",
-      },
+      { title: "Gratis, tanpa iklan", body: "Semua template dan semua unduhan. Tidak ada paket berbayar." },
+      { title: "Tanpa akun", body: "Buka Pembuat CV dan langsung menulis." },
+      { title: "Tersimpan di browser ini", body: "Tidak ada tulisan Anda yang diunggah ke server." },
+      { title: "Tanpa watermark", body: "PDF-nya berisi teks asli yang bisa dipilih. Ada juga Word dan teks biasa." },
     ],
-    templatesTitle: "Template",
+    templatesTitle: "Tiga template, satu CV",
     templatesBody:
-      "Template bisa diganti kapan saja di Pembuat CV, dan isian Anda tetap terbawa. Tab Desain mengubah warna, jenis huruf, ukuran teks, jarak, dan margin. Surat lamaran memakai template yang sama, jadi surat bisa serasi dengan CV-nya.",
+      "Ganti kapan saja, dan semua isian Anda tetap terbawa. Warna, huruf, jarak, dan margin bisa Anda atur, dan surat lamaran serasi dengan CV asalnya.",
     privacyTitle: "Privasi",
     privacyBody:
       "Tidak ada akun dan tidak ada analitik. Pemberitahuan privasi menjelaskan apa saja yang disimpan di browser Anda dan cara menghapusnya.",
     privacyLink: "Baca pemberitahuan privasi",
-    faqTitle: "Pertanyaan umum",
+    faqTitle: "Pertanyaan",
     faq: [
       {
         q: "Apakah saya juga bisa menulis surat lamaran di sini?",
