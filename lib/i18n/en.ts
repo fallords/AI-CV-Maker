@@ -18,9 +18,9 @@ const en = {
     menu: "Main navigation",
   },
   landing: {
-    title: "Write your CV and download it as an A4 PDF",
+    title: "Your CV, typeset as you type",
     subtitle:
-      "Fill in the form and the preview lays out your CV on A4 pages as you type. When it looks right, download it as a PDF, a Word file or plain text.",
+      "Fill in a plain form and watch it become your CV, laid out on A4 and ready to send as a PDF, a Word file or plain text.",
     ctaPrimary: "Create Your Free CV",
     ctaSecondary: "See the templates",
     ctaContinue: "Continue with your saved documents",
@@ -30,26 +30,22 @@ const en = {
       colour: "Colour",
       playAgain: "Play again",
     },
+    /** Heading of the paper slip that lists the facts. */
+    factsTitle: "The small print",
     facts: [
-      { title: "Free, with no ads", body: "The builder and every download format cost nothing. There are no paid plans." },
-      { title: "No account", body: "Open the builder and start writing. There’s nothing to sign up for." },
-      {
-        title: "Saved in this browser",
-        body: "Your CVs and cover letters stay on your device. None of them are uploaded to a server.",
-      },
-      {
-        title: "PDF, Word or plain text",
-        body: "The A4 PDF has real, selectable text and no watermark. Word (.docx) and plain text are there too.",
-      },
+      { title: "Free, with no ads", body: "Every template and every download. There are no paid plans." },
+      { title: "No account", body: "Open the builder and start writing." },
+      { title: "Saved in this browser", body: "Nothing you write is uploaded to a server." },
+      { title: "No watermark", body: "The PDF has real, selectable text. Word and plain text too." },
     ],
-    templatesTitle: "Templates",
+    templatesTitle: "Three templates, one CV",
     templatesBody:
-      "Switch templates at any time in the builder, and what you’ve written carries over. The Design tab changes the colour, font, text size, spacing and margins. Cover letters use the same templates, so a letter can match its CV.",
+      "Switch at any time and everything you’ve written carries over. Colour, font, spacing and margins are yours to change, and cover letters match the CV they came from.",
     privacyTitle: "Privacy",
     privacyBody:
       "There are no accounts and no analytics. The privacy notice lists exactly what’s kept in your browser and how to delete it.",
     privacyLink: "Read the privacy notice",
-    faqTitle: "Common questions",
+    faqTitle: "Questions",
     faq: [
       {
         q: "Can I write a cover letter here too?",
