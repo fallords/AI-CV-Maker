@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { CVData } from "@/lib/cv-schema";
 import { richSampleCV, sampleCV, sampleLetter } from "@/lib/sample-cv";
-import { editorTab, fullNameField, openDocuments, seedCV, seedDocs } from "./helpers";
+import { editorTab, fullNameField, openDocuments, seedCV, seedDocs, openSection, sectionHeader } from "./helpers";
 
 async function expectNoOverflow(page: Page, where: string) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -49,6 +49,9 @@ test("mobile builder uses Edit/Preview tabs and does not scroll horizontally", a
 
 test("mobile touch targets for primary actions are at least 40px tall", async ({ page }) => {
   await page.goto("/builder/");
+  const header = (await sectionHeader(page, "Work experience").boundingBox())!;
+  expect(header.height, "section header").toBeGreaterThanOrEqual(40);
+  await openSection(page, "Work experience");
   for (const name of ["Download PDF", "All formats", "More", "Add work experience"]) {
     const box = await page.getByRole("button", { name, exact: true }).boundingBox();
     expect(box!.height, name).toBeGreaterThanOrEqual(40);

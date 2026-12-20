@@ -25,6 +25,7 @@ export function MenuButton({
   triggerLabel,
   triggerClassName,
   panelLabel,
+  panelWidth = "w-[min(19rem,calc(100vw-2rem))]",
   children,
 }: {
   triggerContent: ReactNode;
@@ -33,6 +34,8 @@ export function MenuButton({
   triggerClassName: string;
   /** Accessible name of the panel. */
   panelLabel: string;
+  /** Width classes of the panel; it never gets wider than the screen allows. */
+  panelWidth?: string;
   children: (run: (action: () => void) => () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -139,7 +142,7 @@ export function MenuButton({
           role="group"
           aria-label={panelLabel}
           onKeyDown={onPanelKeyDown}
-          className="absolute top-full right-0 z-30 mt-1 w-[min(19rem,calc(100vw-2rem))] motion-enter rounded-[3px] border border-line-strong bg-raised py-1 shadow-[0_10px_24px_-10px_rgb(30_34_41/0.45)]"
+          className={`absolute top-full right-0 z-30 mt-1 ${panelWidth} motion-enter rounded-[3px] border border-line-strong bg-raised py-1 shadow-[0_10px_24px_-10px_rgb(30_34_41/0.45)]`}
         >
           {children(run)}
         </div>

@@ -33,7 +33,7 @@ const en = {
     /** Heading of the paper slip that lists the facts. */
     factsTitle: "The small print",
     facts: [
-      { title: "Free, with no ads", body: "Every template and every download. There are no paid plans." },
+      { title: "No paywall at download", body: "Every template and every format is free. No trial, no subscription." },
       { title: "No account", body: "Open the builder and start writing." },
       { title: "Saved in this browser", body: "Nothing you write is uploaded to a server." },
       { title: "No watermark", body: "The PDF has real, selectable text. Word and plain text too." },
@@ -47,6 +47,10 @@ const en = {
     privacyLink: "Read the privacy notice",
     faqTitle: "Questions",
     faq: [
+      {
+        q: "Is it really free, including the download?",
+        a: "Yes. Many CV builders only ask for payment when you try to download. Here every format downloads free, with no watermark, no trial and no subscription, so there’s nothing to cancel later.",
+      },
       {
         q: "Can I write a cover letter here too?",
         a: "Yes. Open “Your documents” and choose “New cover letter”. You can copy your name and contact details from one of your CVs, and the letter then uses that CV’s template and design, so the two match. A letter downloads in the same formats as a CV.",
@@ -140,7 +144,6 @@ const en = {
     },
   },
   form: {
-    sectionNav: "CV sections",
     optional: "optional",
     personal: {
       title: "Personal information",
@@ -280,9 +283,10 @@ const en = {
         title: "Fill in your CV",
         body: [
           "Open the CV Builder and fill in the sections that apply to you. Every field is optional, and empty sections are left out of the CV.",
-          "Besides work experience, education, projects, skills and certifications, there are sections for organisations and volunteering, awards, languages, references and interests. For anything else, such as courses or publications, use “Add custom section” and give it your own title.",
+          "Besides work experience, education, projects, skills and certifications, there are sections for organisations and volunteering, awards, languages, references and interests. For anything else, such as courses or publications, go to “Add a section” under the sections, choose “Custom section” and give it your own title.",
           "Use the “Add …” buttons to add entries and the arrow buttons to change their order. Most people put the most recent entry first.",
           "In description fields, write one point per line. A line that starts with “-” becomes a bullet point.",
+          "Next to descriptions and the summary, you can add an example line: a starter with [blanks] to replace with your own details.",
         ],
       },
       {

@@ -100,6 +100,10 @@ const checks: typeof en = {
       "Hanya {count} dari {total} poin yang diawali kata kerja aktif. Awali dengan kata kerja seperti “Memimpin”, “Membangun”, atau “Meningkatkan” agar setiap poin lebih jelas.",
     noNumbers:
       "Belum ada angka di poin pengalaman kerja Anda. Jika Anda punya data yang nyata, misalnya jumlah anggota tim, volume pekerjaan, atau waktu yang dihemat, tambahkan. Jangan cantumkan angka yang tidak bisa Anda buktikan.",
+    unfilledBlank: {
+      one: "Masih ada satu [isian] yang belum diganti. Ganti dengan data Anda sendiri, atau hapus contoh kalimat yang tidak sesuai dengan Anda.",
+      other: "Masih ada {count} [isian] yang belum diganti. Ganti dengan data Anda sendiri, atau hapus contoh kalimat yang tidak sesuai dengan Anda.",
+    },
     noSkills: "Tambahkan beberapa keahlian yang sesuai dengan pekerjaan yang Anda lamar.",
     duplicateSkill: "“{name}” tercantum lebih dari sekali di bagian keahlian.",
     invalidProjectUrl: "Periksa URL proyek. Alamat web ini tidak valid.",
@@ -112,6 +116,22 @@ const checks: typeof en = {
       "CV Anda {pages} halaman. Umumnya cukup satu atau dua halaman. Coba persingkat deskripsi, atau perkecil ukuran teks, jarak, atau margin di tab Desain.",
     lowContrast:
       "Warna aksen sulit dibaca di atas latar putih (kontras {ratio}:1). Pilih warna yang lebih gelap, minimal 4,5:1.",
+  },
+  jobMatch: {
+    heading: "Bandingkan dengan lowongan",
+    label: "Tempel teks lowongan kerja",
+    hint: "Kata kunci diambil dari teks ini lalu dicari di CV Anda, langsung di browser ini. Teks lowongan tidak disimpan dan tidak dikirim ke mana pun.",
+    summary: {
+      one: "{matched} dari 1 kata kunci lowongan ada di CV Anda.",
+      other: "{matched} dari {total} kata kunci lowongan ada di CV Anda.",
+    },
+    noKeywords: "Belum ada kata kunci yang ditemukan. Tempel bagian lowongan yang lebih lengkap, misalnya persyaratannya.",
+    basis: "Ini hanya pencocokan kata, jadi tidak bisa menilai seberapa cocok Anda untuk posisi ini.",
+    matched: "Sudah ada di CV",
+    missing: "Belum ada di CV",
+    noneMatched: "Belum ada yang cocok.",
+    allMatched: "Semua kata kunci dari lowongan sudah ada di CV Anda.",
+    honest: "Tambahkan kata yang belum ada hanya jika memang menggambarkan pengalaman Anda.",
   },
 };
 

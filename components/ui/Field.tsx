@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useId, type ReactNode, type Ref } from "react";
 import { inputClass, selectClass } from "./styles";
 
 interface BaseProps {
@@ -90,20 +90,36 @@ export function TextAreaField({
   rows = 4,
   placeholder,
   maxLength = 5000,
+  labelAction,
+  textareaRef,
 }: BaseProps & {
   value: string;
   onChange: (value: string) => void;
   rows?: number;
   placeholder?: string;
   maxLength?: number;
+  /** A small control on the label's line, at its end (e.g. "Add an example line"). */
+  labelAction?: ReactNode;
+  textareaRef?: Ref<HTMLTextAreaElement>;
 }) {
   const id = useId();
+  const labelEl = (
+    <label htmlFor={id} className={`block text-sm font-medium text-fg ${labelAction ? "" : "mb-1"}`}>
+      {label}
+    </label>
+  );
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-fg">
-        {label}
-      </label>
+      {labelAction ? (
+        <div className="mb-0.5 flex flex-wrap items-center justify-between gap-x-3">
+          {labelEl}
+          {labelAction}
+        </div>
+      ) : (
+        labelEl
+      )}
       <textarea
+        ref={textareaRef}
         id={id}
         value={value}
         rows={rows}

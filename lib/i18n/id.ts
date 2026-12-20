@@ -32,7 +32,7 @@ const id: Dictionary = {
     },
     factsTitle: "Catatan kecil",
     facts: [
-      { title: "Gratis, tanpa iklan", body: "Semua template dan semua unduhan. Tidak ada paket berbayar." },
+      { title: "Tanpa bayar saat mengunduh", body: "Semua template dan semua format gratis. Tanpa uji coba, tanpa langganan." },
       { title: "Tanpa akun", body: "Buka Pembuat CV dan langsung menulis." },
       { title: "Tersimpan di browser ini", body: "Tidak ada tulisan Anda yang diunggah ke server." },
       { title: "Tanpa watermark", body: "PDF-nya berisi teks asli yang bisa dipilih. Ada juga Word dan teks biasa." },
@@ -46,6 +46,10 @@ const id: Dictionary = {
     privacyLink: "Baca pemberitahuan privasi",
     faqTitle: "Pertanyaan",
     faq: [
+      {
+        q: "Apakah benar-benar gratis, termasuk saat mengunduh?",
+        a: "Ya. Banyak situs pembuat CV baru meminta bayaran saat Anda mengunduh. Di sini semua format bisa diunduh gratis, tanpa watermark, tanpa uji coba, dan tanpa langganan, jadi tidak ada yang perlu dibatalkan nanti.",
+      },
       {
         q: "Apakah saya juga bisa menulis surat lamaran di sini?",
         a: "Bisa. Buka “Dokumen Anda”, lalu pilih “Surat lamaran baru”. Nama dan kontak Anda bisa disalin dari salah satu CV, dan surat itu akan memakai template serta desain CV tersebut, jadi keduanya serasi. Surat lamaran bisa diunduh dalam format yang sama dengan CV.",
@@ -136,7 +140,6 @@ const id: Dictionary = {
     },
   },
   form: {
-    sectionNav: "Bagian CV",
     optional: "opsional",
     personal: {
       title: "Informasi pribadi",
@@ -275,9 +278,10 @@ const id: Dictionary = {
         title: "Mengisi CV",
         body: [
           "Buka Pembuat CV, lalu isi bagian yang sesuai dengan Anda. Semua kolom boleh dikosongkan, dan bagian yang kosong tidak akan muncul di CV.",
-          "Selain pengalaman kerja, pendidikan, proyek, keahlian, dan sertifikasi, ada juga bagian untuk pengalaman organisasi, penghargaan, bahasa, referensi, dan minat. Untuk hal lain, misalnya kursus atau publikasi, gunakan “Tambah bagian sendiri”, lalu beri judul yang Anda inginkan.",
+          "Selain pengalaman kerja, pendidikan, proyek, keahlian, dan sertifikasi, ada juga bagian untuk pengalaman organisasi, penghargaan, bahasa, referensi, dan minat. Untuk hal lain, misalnya kursus atau publikasi, buka “Tambah bagian” di bawah daftar bagian, pilih “Bagian sendiri”, lalu beri judul yang Anda inginkan.",
           "Gunakan tombol “Tambah …” untuk menambah entri dan tombol panah untuk mengubah urutannya. Biasanya entri terbaru diletakkan paling atas.",
           "Di kolom deskripsi, tulis satu poin per baris. Baris yang diawali “-” akan menjadi butir.",
+          "Di samping kolom deskripsi dan ringkasan, Anda bisa menambahkan contoh kalimat dengan [isian] untuk diganti dengan data Anda sendiri.",
         ],
       },
       {

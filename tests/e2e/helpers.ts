@@ -108,6 +108,31 @@ export async function expectNoAxeViolations(page: Page) {
 /** The builder's "Full name" field (the CV form's, not the letter's). */
 export const fullNameField = (page: Page) => page.locator("#personal").getByLabel(/Full name/);
 
+/** The header button of a CV form section ("Work experience", "Courses", …), matched by its title. */
+export function sectionHeader(page: Page, title: string) {
+  const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return page
+    .locator("section > div > h2 > button[aria-controls]")
+    .and(page.getByRole("button", { name: new RegExp(`^${escaped}(\\W|$)`) }));
+}
+
+/**
+ * Opens a section of the CV form (an accordion: one panel at a time) by its title and
+ * returns the section, e.g. `await openSection(page, "Work experience")`.
+ */
+export async function openSection(page: Page, title: string) {
+  const header = sectionHeader(page, title);
+  if ((await header.getAttribute("aria-expanded")) !== "true") await header.click();
+  await expect(header).toHaveAttribute("aria-expanded", "true");
+  const id = (await header.getAttribute("id"))!.replace(/-toggle$/, "");
+  return page.locator(`[id="${id}"]`);
+}
+
+/** Adds an optional section ("Projects", "Languages", "Custom section", …) with "Add a section". */
+export async function addSection(page: Page, name: string) {
+  await page.getByRole("group", { name: "Add a section" }).getByRole("button", { name, exact: true }).click();
+}
+
 /** Waits until the save status says everything is stored. */
 export async function expectSaved(page: Page) {
   await expect(page.getByTestId("save-status")).toHaveText(/Saved on this device/);

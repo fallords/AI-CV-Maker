@@ -6,6 +6,7 @@ import { isValidEmail, isValidMonthRange } from "@/lib/cv-validation";
 import { useI18n } from "@/lib/i18n";
 import { CheckboxField, SelectField, TextAreaField, TextField } from "../ui/Field";
 import { MonthField } from "../ui/MonthField";
+import { PhraseTextArea } from "./PhraseTextArea";
 import { RepeatableSection } from "./RepeatableSection";
 import type { SectionProps } from "./types";
 
@@ -62,7 +63,7 @@ export function OrganizationsSection(props: SectionProps) {
         itemLabel={f.item}
         getTitle={(o) => joinNonEmpty([o.role, o.organization], ", ")}
         renderFields={(o, update) => (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             <TextField
               field="role"
               label={f.role}
@@ -78,34 +79,35 @@ export function OrganizationsSection(props: SectionProps) {
             />
             <TextField
               field="location"
-              className="sm:col-span-2"
               label={f.location}
               value={o.location}
               onChange={(v) => update({ location: v })}
             />
-            <MonthField
-              field="startDate"
-              label={f.startDate}
-              value={o.startDate}
-              onChange={(v) => update({ startDate: v })}
-            />
-            <MonthField
-              field="endDate"
-              label={f.endDate}
-              value={o.current ? "" : o.endDate}
-              disabled={o.current}
-              onChange={(v) => update({ endDate: v })}
-              error={!o.current && !isValidMonthRange(o.startDate, o.endDate) ? t.form.errors.dateOrder : null}
-            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <MonthField
+                field="startDate"
+                label={f.startDate}
+                value={o.startDate}
+                onChange={(v) => update({ startDate: v })}
+              />
+              <MonthField
+                field="endDate"
+                label={f.endDate}
+                value={o.current ? "" : o.endDate}
+                disabled={o.current}
+                onChange={(v) => update({ endDate: v })}
+                error={!o.current && !isValidMonthRange(o.startDate, o.endDate) ? t.form.errors.dateOrder : null}
+              />
+            </div>
             <CheckboxField
-              className="sm:col-span-2"
               label={f.current}
               checked={o.current}
               onChange={(v) => update({ current: v })}
             />
-            <TextAreaField
+            <PhraseTextArea
+              group="organizations"
+              language={props.cv.meta.cvLanguage}
               field="description"
-              className="sm:col-span-2"
               label={f.description}
               hint={f.descriptionHint}
               rows={4}
@@ -131,10 +133,9 @@ export function AwardsSection(props: SectionProps) {
       itemLabel={f.item}
       getTitle={(a) => a.title}
       renderFields={(a, update) => (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           <TextField
             field="title"
-            className="sm:col-span-2"
             label={f.name}
             placeholder={f.namePlaceholder}
             value={a.title}
@@ -144,7 +145,6 @@ export function AwardsSection(props: SectionProps) {
           <MonthField field="date" label={f.date} value={a.date} onChange={(v) => update({ date: v })} />
           <TextAreaField
             field="description"
-            className="sm:col-span-2"
             label={f.description}
             hint={f.descriptionHint}
             rows={2}
@@ -172,7 +172,7 @@ export function ReferencesSection(props: SectionProps) {
         getTitle={(r) => joinNonEmpty([r.name, r.organization], ", ")}
         renderFields={(r, update) => (
           // autoComplete="off": these are someone else's details, not the user's own.
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             <TextField
               field="name"
               label={f.name}

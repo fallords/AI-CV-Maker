@@ -6,8 +6,37 @@ const sections = {
   /** Short note under the heading of a section that is hidden from the CV. */
   hiddenNote: "Hidden from your CV.",
   hiddenHelp: "What you enter here is kept. To show the section again, use the Design tab.",
-  /** Screen reader suffix for hidden sections in the section links. */
+  /** Screen reader suffix on the header of a section that is hidden from the CV. */
   hiddenNav: "hidden from CV",
+  /** Screen reader suffix on the header of a section that has content. */
+  filled: "filled",
+  /** Progress line above the sections; counts the five core sections only. */
+  progress: "{done} of {total} sections filled",
+  /** The control under the sections that adds an optional section. */
+  addSection: {
+    title: "Add a section",
+    body: "Only add what helps with the job you’re applying for. Most CVs need just the sections above.",
+    custom: "Custom section",
+  },
+  /**
+   * "Add an example line" next to description fields and the summary: fill-in starters
+   * from lib/phrases.ts, in the CV's language. `trigger` and `panel` are per field.
+   */
+  phrases: {
+    trigger: {
+      experience: "Add an example line",
+      projects: "Add an example line",
+      organizations: "Add an example line",
+      summary: "Add an example sentence",
+    },
+    panel: {
+      experience: "Example lines for work experience",
+      projects: "Example lines for projects",
+      organizations: "Example lines for organisations and volunteering",
+      summary: "Example sentences for your summary",
+    },
+    hint: "Replace each [blank] with your own details.",
+  },
   /** Shown when a list reaches its entry limit. */
   listLimit: "This section has reached the limit of {max} entries.",
   languages: {
@@ -100,9 +129,6 @@ const sections = {
     empty: "No entries in this section yet.",
   },
   addCustom: {
-    title: "Add your own section",
-    body: "For anything the sections above don’t cover, such as courses, publications or training.",
-    button: "Add custom section",
     dialogTitle: "Add a custom section",
     label: "Section title",
     placeholder: "e.g. Courses",

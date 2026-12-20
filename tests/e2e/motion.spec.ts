@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { sampleCV } from "@/lib/sample-cv";
-import { editorTab, expectNoAxeViolations, expectSaved, fullNameField, seedCV, stubPrint } from "./helpers";
+import { editorTab, expectNoAxeViolations, expectSaved, fullNameField, seedCV, stubPrint, openSection } from "./helpers";
 
 /*
  * The rest of the suite runs with reduced motion (playwright.config.ts). These tests turn
@@ -317,6 +317,7 @@ test("the builder works with motion on: menus, dialogs, moving entries, tabs and
   await expect(more).toBeFocused();
 
   // Two new entries; each Add puts focus in the new entry's first field.
+  await openSection(page, "Work experience");
   const addJob = page.getByRole("button", { name: "Add work experience" });
   const jobs = page.locator("#experience li[data-item-id]");
   await expect(jobs).toHaveCount(3);

@@ -5,7 +5,9 @@ import {
   DRAFT_KEY,
   appStorage,
   expectNoExternalRequests,
+  addSection,
   openDocuments,
+  openSection,
   pdfPageCount,
   pdfText,
 } from "./helpers";
@@ -34,9 +36,14 @@ test("complete user journey: create, switch templates, refresh, export PDF, dele
     await page.getByLabel("City").fill("Yogyakarta");
     await page.getByLabel("Country").fill("Indonesia");
     await page.getByLabel("LinkedIn URL").fill("linkedin.com/in/rina-example");
-    await page.getByLabel(/Summary/).fill("Software engineer focused on accessible web applications.");
+    // The form shows one section at a time and says how far along the CV is.
+    await expect(page.getByTestId("form-progress")).toHaveText(/1 of 5 sections filled/);
+    await (await openSection(page, "Professional summary"))
+      .getByLabel(/Summary/)
+      .fill("Software engineer focused on accessible web applications.");
 
     // 4. Work experience and education.
+    await openSection(page, "Work experience");
     await page.getByRole("button", { name: "Add work experience" }).click();
     const job = page.locator("#experience li").first();
     await job.getByLabel("Job title").fill("Frontend Developer Intern");
@@ -46,6 +53,7 @@ test("complete user journey: create, switch templates, refresh, export PDF, dele
     await job.getByLabel("I currently work here").check();
     await job.getByLabel("Responsibilities and achievements").fill("- Built reusable form components\n- Fixed accessibility issues");
 
+    await openSection(page, "Education");
     await page.getByRole("button", { name: "Add education" }).click();
     const edu = page.locator("#education li").first();
     await edu.getByLabel("Institution").fill("Example State University");
@@ -53,10 +61,12 @@ test("complete user journey: create, switch templates, refresh, export PDF, dele
     await edu.getByLabel("End date (or expected): Year").selectOption("2025");
 
     // 5. Project and skills.
-    await page.getByRole("button", { name: "Add project" }).click();
+    // Projects is optional: it is added from "Add a section", with its first entry.
+    await addSection(page, "Projects");
     const prj = page.locator("#projects li").first();
     await prj.getByLabel("Project name").fill("Campus Event Finder");
     await prj.getByLabel("Technologies").fill("TypeScript, React");
+    await openSection(page, "Skills");
     await page.getByRole("button", { name: "Add technical skill" }).click();
     await page.locator("#skills li").first().getByLabel("Skill", { exact: true }).fill("TypeScript");
     await page.getByRole("button", { name: "Add soft skill" }).click();
@@ -66,6 +76,7 @@ test("complete user journey: create, switch templates, refresh, export PDF, dele
     await expect(preview).toContainText("Rina Kusuma");
     await expect(preview).toContainText("Feb 2024 – Present");
     await expect(preview).toContainText("Campus Event Finder");
+    await expect(page.getByTestId("form-progress")).toHaveText(/5 of 5 sections filled/);
 
     // 6. Switch between all templates; content stays.
     for (const [id, cls] of [
@@ -85,7 +96,9 @@ test("complete user journey: create, switch templates, refresh, export PDF, dele
     await page.reload();
     await expect(page.getByLabel(/Full name/)).toHaveValue("Rina Kusuma");
     await expect(page.getByLabel("Template")).toHaveValue("modern-professional");
-    await expect(page.locator("#experience li").first().getByLabel("Company")).toHaveValue("Example Studio");
+    await expect((await openSection(page, "Work experience")).locator("li").first().getByLabel("Company")).toHaveValue(
+      "Example Studio",
+    );
     await expect(page.getByText("Opened “Rina Kusuma” from this browser.")).toBeVisible();
 
     // 9. Download PDF → instructions → print dialog.

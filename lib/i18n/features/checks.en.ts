@@ -111,6 +111,11 @@ const checks = {
       "Only {count} of {total} points start with an action verb. Starting with verbs such as “Led”, “Built” or “Improved” makes each point clearer.",
     noNumbers:
       "None of your work experience points include a number. If you have real figures, such as team size, volume or time saved, add them. Leave out anything you can’t back up.",
+    /** An example line still has a [blank] in it. {count}: blanks left. */
+    unfilledBlank: {
+      one: "There’s still a [blank] to fill in. Replace it with your own details, or delete the example line if it doesn’t apply to you.",
+      other: "There are still {count} [blanks] to fill in. Replace them with your own details, or delete any example line that doesn’t apply to you.",
+    },
     noSkills: "Add a few skills that are relevant to the jobs you’re applying for.",
     duplicateSkill: "“{name}” is listed more than once in your skills.",
     invalidProjectUrl: "Check the project URL. It isn’t a valid web address.",
@@ -123,6 +128,24 @@ const checks = {
       "Your CV is {pages} pages long. One or two pages is usual. Try shorter descriptions, or a smaller text size, spacing or margins in the Design tab.",
     lowContrast:
       "The accent colour is hard to read on white (contrast {ratio}:1). Choose a darker colour with at least 4.5:1.",
+  },
+  /** "Compare with a job ad" (components/builder/JobMatch.tsx). {matched}, {total}: keyword counts. */
+  jobMatch: {
+    heading: "Compare with a job ad",
+    label: "Paste a job ad",
+    hint: "Its keywords are picked out and looked for in your CV, here in your browser. The ad isn’t saved or sent anywhere.",
+    /** By {total}. */
+    summary: {
+      one: "{matched} of 1 keyword from the ad appears in your CV.",
+      other: "{matched} of {total} keywords from the ad appear in your CV.",
+    },
+    noKeywords: "No keywords found yet. Paste more of the ad, such as its requirements.",
+    basis: "This is a simple word match. It can’t tell how well you fit the role.",
+    matched: "In your CV",
+    missing: "Not in your CV",
+    noneMatched: "None yet.",
+    allMatched: "Every keyword from the ad is already in your CV.",
+    honest: "Add a missing word only where it truly describes your experience.",
   },
 };
 

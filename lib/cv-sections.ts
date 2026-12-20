@@ -190,3 +190,27 @@ export function isSectionFilled(cv: CVData, key: SectionKey): boolean {
   const section = findCustomSection(cv, key);
   return section ? isCustomSectionFilled(section) : false;
 }
+
+/**
+ * The sections the editor always shows (with the personal details before them). The
+ * others are optional: the editor lists them once they hold an entry or are added.
+ */
+export const CORE_SECTIONS = ["summary", "experience", "education", "skills"] as const satisfies readonly BuiltinSectionKey[];
+
+export function isCoreSection(key: SectionKey): boolean {
+  return (CORE_SECTIONS as readonly string[]).includes(key);
+}
+
+/** True when the section holds at least one entry, even an empty one (or, for the summary, any text). */
+export function sectionHasEntries(cv: CVData, key: SectionKey): boolean {
+  if (key === "summary") return cv.summary.length > 0;
+  if (isBuiltinSection(key)) return SECTION_LISTS[key].some((list) => cv[list].length > 0);
+  const section = findCustomSection(cv, key);
+  return section ? section.items.length > 0 : false;
+}
+
+/** Personal details count as filled once there is a name and a way to get in touch. */
+export function isPersonalFilled(cv: CVData): boolean {
+  const p = cv.personal;
+  return p.fullName.trim() !== "" && (p.email.trim() !== "" || p.phone.trim() !== "");
+}

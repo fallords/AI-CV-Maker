@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type Dispatch, type FormEvent, type Ref } from "react";
+import { useId, useRef, useState, type Dispatch, type FormEvent } from "react";
 import type { CVAction } from "@/lib/cv-reducer";
 import { joinNonEmpty } from "@/lib/cv-format";
 import {
@@ -15,7 +15,6 @@ import { isValidMonthRange } from "@/lib/cv-validation";
 import { fmt, useI18n } from "@/lib/i18n";
 import { Dialog } from "../ui/Dialog";
 import { TextAreaField, TextField } from "../ui/Field";
-import { Plus } from "../ui/Icons";
 import { MonthField } from "../ui/MonthField";
 import { btn } from "../ui/styles";
 import { EntryList } from "./EntryList";
@@ -64,7 +63,7 @@ export function CustomSectionEditor({
         onRemove={(id) => dispatch({ type: "removeCustomItem", sectionId, id })}
         onMove={(id, direction) => dispatch({ type: "moveCustomItem", sectionId, id, direction })}
         renderFields={(item, update) => (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             <TextField field="title" label={f.title} value={item.title} onChange={(v) => update({ title: v })} />
             <TextField
               field="subtitle"
@@ -73,22 +72,23 @@ export function CustomSectionEditor({
               value={item.subtitle}
               onChange={(v) => update({ subtitle: v })}
             />
-            <MonthField
-              field="startDate"
-              label={f.startDate}
-              value={item.startDate}
-              onChange={(v) => update({ startDate: v })}
-            />
-            <MonthField
-              field="endDate"
-              label={f.endDate}
-              value={item.endDate}
-              onChange={(v) => update({ endDate: v })}
-              error={!isValidMonthRange(item.startDate, item.endDate) ? t.form.errors.dateOrder : null}
-            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <MonthField
+                field="startDate"
+                label={f.startDate}
+                value={item.startDate}
+                onChange={(v) => update({ startDate: v })}
+              />
+              <MonthField
+                field="endDate"
+                label={f.endDate}
+                value={item.endDate}
+                onChange={(v) => update({ endDate: v })}
+                error={!isValidMonthRange(item.startDate, item.endDate) ? t.form.errors.dateOrder : null}
+              />
+            </div>
             <TextAreaField
               field="description"
-              className="sm:col-span-2"
               label={f.description}
               hint={f.descriptionHint}
               rows={3}
@@ -103,33 +103,37 @@ export function CustomSectionEditor({
 }
 
 /**
- * "Add custom section" block: a button that opens a dialog asking for the title.
- * The new section starts with one empty entry; `onAdded` receives both ids so the
- * caller can move focus into it.
+ * Dialog that asks for a custom section's title. The new section starts with one empty
+ * entry; `onAdded` receives both ids so the caller can open it and move focus into it.
  */
-export function AddCustomSection({
+export function AddCustomSectionDialog({
   cv,
   dispatch,
+  open,
+  onClose,
   onAdded,
-  buttonRef,
 }: SectionProps & {
+  open: boolean;
+  onClose: () => void;
   onAdded: (sectionId: string, itemId: string) => void;
-  buttonRef?: Ref<HTMLButtonElement>;
 }) {
   const { t } = useI18n();
   const f = t.sections.addCustom;
   const formId = useId();
   const inputWrap = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [showError, setShowError] = useState(false);
   const atLimit = cv.customSections.length >= MAX_CUSTOM_SECTIONS;
 
-  const start = () => {
-    setTitle("");
-    setShowError(false);
-    setOpen(true);
-  };
+  // Start empty each time the dialog opens (state adjusted during render, not in an effect).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setTitle("");
+      setShowError(false);
+    }
+  }
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -144,52 +148,44 @@ export function AddCustomSection({
     const itemId = createId();
     dispatch({ type: "addCustomSection", id: sectionId, title: clean });
     dispatch({ type: "addCustomItem", sectionId, id: itemId });
-    setOpen(false);
+    onClose();
     onAdded(sectionId, itemId);
   };
 
   const duplicate = titleExists(cv, title, t);
 
   return (
-    <div className="pt-10 pb-6">
-      <h2 className="font-display text-[21px] leading-tight font-semibold text-fg">{f.title}</h2>
-      <p className="mt-2 max-w-[65ch] text-sm text-fg-muted">{f.body}</p>
-      <button ref={buttonRef} type="button" className={`${btn.secondary} mt-4`} onClick={start} disabled={atLimit}>
-        <Plus /> {f.button}
-      </button>
-      {atLimit && <p className="mt-2 text-sm text-fg-muted">{fmt(f.limit, { max: MAX_CUSTOM_SECTIONS })}</p>}
-      <Dialog
-        open={open}
-        onClose={() => setOpen(false)}
-        title={f.dialogTitle}
-        footer={
-          <>
-            <button type="button" className={btn.secondary} onClick={() => setOpen(false)}>
-              {f.cancel}
-            </button>
-            <button type="submit" form={formId} className={btn.primary}>
-              {f.confirm}
-            </button>
-          </>
-        }
-      >
-        <form id={formId} onSubmit={submit} noValidate>
-          <div ref={inputWrap}>
-            <TextField
-              label={f.label}
-              placeholder={f.placeholder}
-              value={title}
-              maxLength={MAX_SECTION_TITLE}
-              onChange={(v) => {
-                setTitle(v);
-                if (v.trim()) setShowError(false);
-              }}
-              hint={duplicate ? fmt(f.existing, { title: title.trim() }) : undefined}
-              error={showError ? f.required : null}
-            />
-          </div>
-        </form>
-      </Dialog>
-    </div>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title={f.dialogTitle}
+      footer={
+        <>
+          <button type="button" className={btn.secondary} onClick={onClose}>
+            {f.cancel}
+          </button>
+          <button type="submit" form={formId} className={btn.primary}>
+            {f.confirm}
+          </button>
+        </>
+      }
+    >
+      <form id={formId} onSubmit={submit} noValidate>
+        <div ref={inputWrap}>
+          <TextField
+            label={f.label}
+            placeholder={f.placeholder}
+            value={title}
+            maxLength={MAX_SECTION_TITLE}
+            onChange={(v) => {
+              setTitle(v);
+              if (v.trim()) setShowError(false);
+            }}
+            hint={duplicate ? fmt(f.existing, { title: title.trim() }) : undefined}
+            error={showError ? f.required : null}
+          />
+        </div>
+      </form>
+    </Dialog>
   );
 }

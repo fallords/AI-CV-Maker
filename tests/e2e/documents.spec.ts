@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { sampleCV } from "@/lib/sample-cv";
-import { appStorage, expectSaved, fullNameField, openDocuments, seedCV, storedIndex } from "./helpers";
+import { appStorage, expectSaved, fullNameField, openDocuments, openSection, seedCV, storedIndex } from "./helpers";
 
 test("several CVs: create, switch, rename, duplicate, delete, and keep them after a reload", async ({ page }) => {
   await seedCV(page, sampleCV(), "Alex Example");
@@ -70,7 +70,9 @@ test("several CVs: create, switch, rename, duplicate, delete, and keep them afte
 
   // The renamed document is still open and keeps its manual name while it's edited.
   await expect(switcher).toContainText("Bima – Marketing roles");
-  await page.locator("#personal").getByLabel("Professional title").fill("Marketing Assistant");
+  // Its personal details are filled in, so the form opened on the next section to fill (the summary).
+  await expect(page.locator("#summary-toggle")).toHaveAttribute("aria-expanded", "true");
+  await (await openSection(page, "Personal information")).getByLabel("Professional title").fill("Marketing Assistant");
   await expectSaved(page);
   await expect(switcher).toContainText("Bima – Marketing roles");
 
