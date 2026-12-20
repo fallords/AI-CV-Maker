@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
-import { CVForm } from "@/components/cv-form/CVForm";
+import { CVForm, type CVFormHandle } from "@/components/cv-form/CVForm";
 import { DocumentPreview } from "@/components/cv-preview/DocumentPreview";
 import { LetterForm } from "@/components/letter/LetterForm";
 import { PrintRoot } from "@/components/templates/PrintRoot";
@@ -165,6 +165,8 @@ export function BuilderApp() {
   const [editorKey, setEditorKey] = useState(0);
   // Where the last check finding asked to go: a section (and entry) of the form, or a panel
   // (the Design tab), plus the control (`data-field`) to focus there.
+  // The CV form, so a check jump can open the section it points at.
+  const cvFormRef = useRef<CVFormHandle>(null);
   const [jump, setJump] = useState<{ target: string; itemId?: string; field?: string; wholePanel?: boolean } | null>(
     null,
   );
@@ -803,6 +805,8 @@ export function BuilderApp() {
       return;
     }
     selectEditorTab("content");
+    // The form is an accordion: open the section's panel in the same render as the jump.
+    cvFormRef.current?.openSection(target);
     setJump({ target, itemId, field });
   };
 
@@ -1109,7 +1113,7 @@ export function BuilderApp() {
                     className={fadeIn}
                   >
                     {doc.kind === "cv" ? (
-                      <CVForm key={editorKey} cv={doc.data} dispatch={cvDispatch} />
+                      <CVForm ref={cvFormRef} key={editorKey} cv={doc.data} dispatch={cvDispatch} />
                     ) : (
                       <LetterForm
                         key={editorKey}

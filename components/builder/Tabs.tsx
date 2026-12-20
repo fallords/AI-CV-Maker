@@ -62,7 +62,7 @@ export function Tabs<T extends string>({
             aria-controls={tab.panelId}
             tabIndex={active ? 0 : -1}
             onClick={() => onSelect(tab.key)}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-t-[6px] px-4 text-sm font-medium transition-colors duration-150 ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-t-[6px] px-4 text-sm font-medium motion-safe:transition-colors motion-safe:duration-150 ${
               active
                 ? "bg-surface text-fg shadow-[inset_0_3px_0_var(--color-stamp)]"
                 : "bg-kraft-deep text-white hover:bg-[#7d5938]"

@@ -7,13 +7,17 @@ import {
   allSectionsInOrder,
   customSectionKey,
   findCustomSection,
+  CORE_SECTIONS,
   isBuiltinSection,
+  isCoreSection,
+  isPersonalFilled,
   isSectionFilled,
   isSectionHidden,
   isSectionKey,
   parseCustomKey,
   sectionDomId,
   sectionExists,
+  sectionHasEntries,
   templateSectionOrder,
   visibleSectionsInOrder,
   type SectionKey,
@@ -268,5 +272,43 @@ describe("reserved ids", () => {
     expect(isValidId("a".repeat(65))).toBe(false);
     expect(isValidId("")).toBe(false);
     expect(isValidId(42)).toBe(false);
+  });
+});
+
+describe("core sections and entries", () => {
+  it("names summary, experience, education and skills as the core sections", () => {
+    expect([...CORE_SECTIONS]).toEqual(["summary", "experience", "education", "skills"]);
+    expect(isCoreSection("skills")).toBe(true);
+    expect(isCoreSection("projects")).toBe(false);
+    expect(isCoreSection(customSectionKey("x"))).toBe(false);
+  });
+
+  it("counts empty entries as entries, unlike isSectionFilled", () => {
+    const cv = createEmptyCV();
+    expect(sectionHasEntries(cv, "awards")).toBe(false);
+    cv.awards = [{ id: "a1", title: "", issuer: "", date: "", description: "" }];
+    expect(sectionHasEntries(cv, "awards")).toBe(true);
+    expect(isSectionFilled(cv, "awards")).toBe(false);
+    cv.softSkills = [{ id: "s1", name: "", level: "" }];
+    expect(sectionHasEntries(cv, "skills")).toBe(true);
+    const custom = withCustom(createEmptyCV(), "c1");
+    expect(sectionHasEntries(custom, customSectionKey("c1"))).toBe(true);
+    custom.customSections[0].items = [];
+    expect(sectionHasEntries(custom, customSectionKey("c1"))).toBe(false);
+    expect(sectionHasEntries(custom, customSectionKey("gone"))).toBe(false);
+  });
+
+  it("treats personal details as filled with a name and an email or phone number", () => {
+    const cv = createEmptyCV();
+    expect(isPersonalFilled(cv)).toBe(false);
+    cv.personal.fullName = "Alex Example";
+    expect(isPersonalFilled(cv)).toBe(false);
+    cv.personal.phone = "+62 812 0000 0000";
+    expect(isPersonalFilled(cv)).toBe(true);
+    cv.personal.phone = "";
+    cv.personal.email = "alex@example.com";
+    expect(isPersonalFilled(cv)).toBe(true);
+    cv.personal.fullName = "   ";
+    expect(isPersonalFilled(cv)).toBe(false);
   });
 });

@@ -5,6 +5,13 @@ const sections: typeof en = {
   hiddenNote: "Disembunyikan dari CV.",
   hiddenHelp: "Isian di bagian ini tetap tersimpan. Untuk menampilkannya lagi, buka tab Desain.",
   hiddenNav: "disembunyikan dari CV",
+  filled: "sudah diisi",
+  progress: "{done} dari {total} bagian sudah diisi",
+  addSection: {
+    title: "Tambah bagian",
+    body: "Tambahkan hanya yang membantu untuk lowongan yang Anda lamar. Kebanyakan CV cukup dengan bagian di atas.",
+    custom: "Bagian sendiri",
+  },
   listLimit: "Bagian ini sudah mencapai batas {max} entri.",
   languages: {
     title: "Bahasa",
@@ -96,9 +103,6 @@ const sections: typeof en = {
     empty: "Belum ada entri di bagian ini.",
   },
   addCustom: {
-    title: "Buat bagian sendiri",
-    body: "Untuk hal yang belum tercakup di bagian lain, misalnya kursus, publikasi, atau pelatihan.",
-    button: "Tambah bagian sendiri",
     dialogTitle: "Tambah bagian sendiri",
     label: "Judul bagian",
     placeholder: "Contoh: Kursus",

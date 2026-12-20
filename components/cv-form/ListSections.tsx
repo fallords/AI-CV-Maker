@@ -21,39 +21,38 @@ export function ExperienceSection(props: SectionProps) {
       itemLabel={f.item}
       getTitle={(e) => joinNonEmpty([e.jobTitle, e.company], ", ")}
       renderFields={(e, update) => (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           <TextField field="jobTitle" label={f.jobTitle} value={e.jobTitle} onChange={(v) => update({ jobTitle: v })} />
           <TextField field="company" label={f.company} value={e.company} onChange={(v) => update({ company: v })} />
           <TextField
             field="location"
-            className="sm:col-span-2"
             label={f.location}
             value={e.location}
             onChange={(v) => update({ location: v })}
           />
-          <MonthField
-            field="startDate"
-            label={f.startDate}
-            value={e.startDate}
-            onChange={(v) => update({ startDate: v })}
-          />
-          <MonthField
-            field="endDate"
-            label={f.endDate}
-            value={e.current ? "" : e.endDate}
-            disabled={e.current}
-            onChange={(v) => update({ endDate: v })}
-            error={!e.current && !isValidMonthRange(e.startDate, e.endDate) ? t.form.errors.dateOrder : null}
-          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <MonthField
+              field="startDate"
+              label={f.startDate}
+              value={e.startDate}
+              onChange={(v) => update({ startDate: v })}
+            />
+            <MonthField
+              field="endDate"
+              label={f.endDate}
+              value={e.current ? "" : e.endDate}
+              disabled={e.current}
+              onChange={(v) => update({ endDate: v })}
+              error={!e.current && !isValidMonthRange(e.startDate, e.endDate) ? t.form.errors.dateOrder : null}
+            />
+          </div>
           <CheckboxField
-            className="sm:col-span-2"
             label={f.current}
             checked={e.current}
             onChange={(v) => update({ current: v })}
           />
           <TextAreaField
             field="description"
-            className="sm:col-span-2"
             label={f.description}
             hint={f.descriptionHint}
             rows={5}
@@ -78,32 +77,32 @@ export function EducationSection(props: SectionProps) {
       itemLabel={f.item}
       getTitle={(e) => joinNonEmpty([e.institution, e.degree], ", ")}
       renderFields={(e, update) => (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           <TextField
             field="institution"
-            className="sm:col-span-2"
             label={f.institution}
             value={e.institution}
             onChange={(v) => update({ institution: v })}
           />
           <TextField field="degree" label={f.degree} value={e.degree} onChange={(v) => update({ degree: v })} />
           <TextField field="field" label={f.field} value={e.field} onChange={(v) => update({ field: v })} />
-          <MonthField
-            field="startDate"
-            label={f.startDate}
-            value={e.startDate}
-            onChange={(v) => update({ startDate: v })}
-          />
-          <MonthField
-            field="endDate"
-            label={f.endDate}
-            value={e.endDate}
-            onChange={(v) => update({ endDate: v })}
-            error={!isValidMonthRange(e.startDate, e.endDate) ? t.form.errors.dateOrder : null}
-          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <MonthField
+              field="startDate"
+              label={f.startDate}
+              value={e.startDate}
+              onChange={(v) => update({ startDate: v })}
+            />
+            <MonthField
+              field="endDate"
+              label={f.endDate}
+              value={e.endDate}
+              onChange={(v) => update({ endDate: v })}
+              error={!isValidMonthRange(e.startDate, e.endDate) ? t.form.errors.dateOrder : null}
+            />
+          </div>
           <TextAreaField
             field="description"
-            className="sm:col-span-2"
             label={f.description}
             hint={f.descriptionHint}
             rows={3}
@@ -128,12 +127,11 @@ export function ProjectsSection(props: SectionProps) {
       itemLabel={f.item}
       getTitle={(p) => p.name}
       renderFields={(p, update) => (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           <TextField field="name" label={f.name} value={p.name} onChange={(v) => update({ name: v })} />
           <TextField field="role" label={f.role} value={p.role} onChange={(v) => update({ role: v })} />
           <TextAreaField
             field="description"
-            className="sm:col-span-2"
             label={f.description}
             hint={f.descriptionHint}
             rows={4}
@@ -217,10 +215,9 @@ export function CertificationsSection(props: SectionProps) {
       itemLabel={f.item}
       getTitle={(c) => c.name}
       renderFields={(c, update) => (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           <TextField
             field="name"
-            className="sm:col-span-2"
             label={f.name}
             value={c.name}
             onChange={(v) => update({ name: v })}
@@ -234,7 +231,6 @@ export function CertificationsSection(props: SectionProps) {
           />
           <TextField
             field="credential"
-            className="sm:col-span-2"
             label={f.credential}
             value={c.credential}
             onChange={(v) => update({ credential: v })}

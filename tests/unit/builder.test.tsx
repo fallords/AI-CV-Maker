@@ -194,7 +194,13 @@ describe("builder: editing and autosave", () => {
   it("adds, edits, reorders and removes work experience", async () => {
     const user = userEvent.setup();
     renderBuilder();
-    const add = await screen.findByRole("button", { name: "Add work experience" });
+    // A new CV opens on the personal details; the other sections are closed panels.
+    const header = await screen.findByRole("button", { name: /^Work experience/ });
+    expect(header).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("button", { name: "Add work experience" })).toBeNull();
+    await user.click(header);
+    expect(header).toHaveAttribute("aria-expanded", "true");
+    const add = screen.getByRole("button", { name: "Add work experience" });
     await user.click(add);
     await user.click(add);
     const jobTitles = screen.getAllByLabelText("Job title");

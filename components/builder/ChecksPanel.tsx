@@ -15,6 +15,7 @@ import { fmt, useI18n } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/i18n/en";
 import { Check, Chevron } from "../ui/Icons";
 import { btn } from "../ui/styles";
+import { JobMatch } from "./JobMatch";
 
 export interface ChecksPanelProps {
   cv: CVData;
@@ -186,6 +187,8 @@ export function ChecksPanel({ cv, pages, onJump }: ChecksPanelProps) {
               );
             })
           )}
+
+          <JobMatch cv={cv} />
         </>
       )}
     </section>

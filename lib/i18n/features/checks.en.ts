@@ -124,6 +124,24 @@ const checks = {
     lowContrast:
       "The accent colour is hard to read on white (contrast {ratio}:1). Choose a darker colour with at least 4.5:1.",
   },
+  /** "Compare with a job ad" (components/builder/JobMatch.tsx). {matched}, {total}: keyword counts. */
+  jobMatch: {
+    heading: "Compare with a job ad",
+    label: "Paste a job ad",
+    hint: "Its keywords are picked out and looked for in your CV, here in your browser. The ad isn’t saved or sent anywhere.",
+    /** By {total}. */
+    summary: {
+      one: "{matched} of 1 keyword from the ad appears in your CV.",
+      other: "{matched} of {total} keywords from the ad appear in your CV.",
+    },
+    noKeywords: "No keywords found yet. Paste more of the ad, such as its requirements.",
+    basis: "This is a simple word match. It can’t tell how well you fit the role.",
+    matched: "In your CV",
+    missing: "Not in your CV",
+    noneMatched: "None yet.",
+    allMatched: "Every keyword from the ad is already in your CV.",
+    honest: "Add a missing word only where it truly describes your experience.",
+  },
 };
 
 export default checks;

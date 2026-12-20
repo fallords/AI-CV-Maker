@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { richSampleCV, sampleCV, sampleLetter } from "@/lib/sample-cv";
-import { editorTab, expectNoAxeViolations, fullNameField, openDocuments, seedCV, seedDocs } from "./helpers";
+import { editorTab, expectNoAxeViolations, fullNameField, openDocuments, seedCV, seedDocs, sectionHeader } from "./helpers";
 
 for (const path of ["/", "/builder/", "/help/", "/privacy/"]) {
   test(`no detectable accessibility violations on ${path}`, async ({ page }) => {
@@ -113,7 +113,13 @@ test("keyboard users can reach and operate the main controls", async ({ page }) 
   await page.goto("/builder/");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
-  await page.getByRole("button", { name: "Add work experience" }).focus();
+  // Sections open from their header with the keyboard; Tab then moves into the open panel.
+  const header = sectionHeader(page, "Work experience");
+  await header.focus();
+  await page.keyboard.press("Enter");
+  await expect(header).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Add work experience" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#experience li").first().getByLabel("Job title")).toBeFocused();
   await page.keyboard.type("Keyboard Job");

@@ -144,7 +144,6 @@ const en = {
     },
   },
   form: {
-    sectionNav: "CV sections",
     optional: "optional",
     personal: {
       title: "Personal information",

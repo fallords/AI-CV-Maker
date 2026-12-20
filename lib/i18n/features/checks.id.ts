@@ -113,6 +113,22 @@ const checks: typeof en = {
     lowContrast:
       "Warna aksen sulit dibaca di atas latar putih (kontras {ratio}:1). Pilih warna yang lebih gelap, minimal 4,5:1.",
   },
+  jobMatch: {
+    heading: "Bandingkan dengan lowongan",
+    label: "Tempel teks lowongan kerja",
+    hint: "Kata kunci diambil dari teks ini lalu dicari di CV Anda, langsung di browser ini. Teks lowongan tidak disimpan dan tidak dikirim ke mana pun.",
+    summary: {
+      one: "{matched} dari 1 kata kunci lowongan ada di CV Anda.",
+      other: "{matched} dari {total} kata kunci lowongan ada di CV Anda.",
+    },
+    noKeywords: "Belum ada kata kunci yang ditemukan. Tempel bagian lowongan yang lebih lengkap, misalnya persyaratannya.",
+    basis: "Ini hanya pencocokan kata, jadi tidak bisa menilai seberapa cocok Anda untuk posisi ini.",
+    matched: "Sudah ada di CV",
+    missing: "Belum ada di CV",
+    noneMatched: "Belum ada yang cocok.",
+    allMatched: "Semua kata kunci dari lowongan sudah ada di CV Anda.",
+    honest: "Tambahkan kata yang belum ada hanya jika memang menggambarkan pengalaman Anda.",
+  },
 };
 
 export default checks;

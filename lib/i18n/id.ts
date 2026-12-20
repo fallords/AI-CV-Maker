@@ -140,7 +140,6 @@ const id: Dictionary = {
     },
   },
   form: {
-    sectionNav: "Bagian CV",
     optional: "opsional",
     personal: {
       title: "Informasi pribadi",

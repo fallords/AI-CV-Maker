@@ -72,10 +72,9 @@ export function PersonalSection({ cv, dispatch }: SectionProps) {
   const urlError = (v: string) => (v.trim() && !isValidUrl(v) ? t.form.errors.url : null);
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4">
       <TextField
         field="fullName"
-        className="sm:col-span-2"
         label={f.fullName}
         value={p.fullName}
         onChange={(v) => set({ fullName: v })}
@@ -83,7 +82,6 @@ export function PersonalSection({ cv, dispatch }: SectionProps) {
       />
       <TextField
         field="title"
-        className="sm:col-span-2"
         label={f.jobTitle}
         value={p.title}
         placeholder={f.jobTitlePlaceholder}
@@ -143,7 +141,7 @@ export function PersonalSection({ cv, dispatch }: SectionProps) {
         autoComplete="url"
         error={urlError(p.website)}
       />
-      <div className="sm:col-span-2">
+      <div>
         <p className="mb-1 text-sm font-medium text-fg">
           {f.photo} <span className="font-normal text-fg-subtle">({t.form.optional})</span>
         </p>
