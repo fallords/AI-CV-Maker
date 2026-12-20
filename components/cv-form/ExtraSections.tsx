@@ -6,6 +6,7 @@ import { isValidEmail, isValidMonthRange } from "@/lib/cv-validation";
 import { useI18n } from "@/lib/i18n";
 import { CheckboxField, SelectField, TextAreaField, TextField } from "../ui/Field";
 import { MonthField } from "../ui/MonthField";
+import { PhraseTextArea } from "./PhraseTextArea";
 import { RepeatableSection } from "./RepeatableSection";
 import type { SectionProps } from "./types";
 
@@ -103,7 +104,9 @@ export function OrganizationsSection(props: SectionProps) {
               checked={o.current}
               onChange={(v) => update({ current: v })}
             />
-            <TextAreaField
+            <PhraseTextArea
+              group="organizations"
+              language={props.cv.meta.cvLanguage}
               field="description"
               label={f.description}
               hint={f.descriptionHint}

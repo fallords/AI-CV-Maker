@@ -100,6 +100,10 @@ const checks: typeof en = {
       "Hanya {count} dari {total} poin yang diawali kata kerja aktif. Awali dengan kata kerja seperti “Memimpin”, “Membangun”, atau “Meningkatkan” agar setiap poin lebih jelas.",
     noNumbers:
       "Belum ada angka di poin pengalaman kerja Anda. Jika Anda punya data yang nyata, misalnya jumlah anggota tim, volume pekerjaan, atau waktu yang dihemat, tambahkan. Jangan cantumkan angka yang tidak bisa Anda buktikan.",
+    unfilledBlank: {
+      one: "Masih ada satu [isian] yang belum diganti. Ganti dengan data Anda sendiri, atau hapus contoh kalimat yang tidak sesuai dengan Anda.",
+      other: "Masih ada {count} [isian] yang belum diganti. Ganti dengan data Anda sendiri, atau hapus contoh kalimat yang tidak sesuai dengan Anda.",
+    },
     noSkills: "Tambahkan beberapa keahlian yang sesuai dengan pekerjaan yang Anda lamar.",
     duplicateSkill: "“{name}” tercantum lebih dari sekali di bagian keahlian.",
     invalidProjectUrl: "Periksa URL proyek. Alamat web ini tidak valid.",

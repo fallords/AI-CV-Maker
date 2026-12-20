@@ -6,6 +6,7 @@ import { isValidMonthRange, isValidUrl } from "@/lib/cv-validation";
 import { useI18n } from "@/lib/i18n";
 import { CheckboxField, SelectField, TextAreaField, TextField } from "../ui/Field";
 import { MonthField } from "../ui/MonthField";
+import { PhraseTextArea } from "./PhraseTextArea";
 import { RepeatableSection } from "./RepeatableSection";
 import type { SectionProps } from "./types";
 
@@ -51,7 +52,9 @@ export function ExperienceSection(props: SectionProps) {
             checked={e.current}
             onChange={(v) => update({ current: v })}
           />
-          <TextAreaField
+          <PhraseTextArea
+            group="experience"
+            language={props.cv.meta.cvLanguage}
             field="description"
             label={f.description}
             hint={f.descriptionHint}
@@ -130,7 +133,9 @@ export function ProjectsSection(props: SectionProps) {
         <div className="grid gap-4">
           <TextField field="name" label={f.name} value={p.name} onChange={(v) => update({ name: v })} />
           <TextField field="role" label={f.role} value={p.role} onChange={(v) => update({ role: v })} />
-          <TextAreaField
+          <PhraseTextArea
+            group="projects"
+            language={props.cv.meta.cvLanguage}
             field="description"
             label={f.description}
             hint={f.descriptionHint}

@@ -553,6 +553,59 @@ describe("runChecks: writing", () => {
   });
 });
 
+describe("runChecks: unfilled example lines", () => {
+  it("warns about each entry whose description still has a [blank], pointing at its description", () => {
+    const cv = cleanCV();
+    cv.experience[0].description += "\n- Reduced [process] time by [number]% by [what you changed]";
+    cv.projects[0].description = "- Tested [what] with 12 users";
+    const items = find(runChecks(cv).items, "unfilledBlank");
+    expect(items.map((i) => [i.area, i.itemId, i.params?.count])).toEqual([
+      ["experience", "exp1", 3],
+      ["projects", "prj1", 1],
+    ]);
+    for (const item of items) expect(item).toMatchObject({ level: "warning", field: "description" });
+    expect(items[0].target).toBe("experience");
+  });
+
+  it("points a [blank] left in the summary at the summary field", () => {
+    const cv = cleanCV();
+    cv.summary += " Fluent in [languages] and used to working with [international teams or clients].";
+    expect(one(runChecks(cv).items, "unfilledBlank")).toMatchObject({
+      area: "summary",
+      target: "summary",
+      field: "summary",
+      level: "warning",
+      params: { count: 2 },
+    });
+  });
+
+  it("costs 2 points per entry, at most 6", () => {
+    const base = runChecks(cleanCV()).score;
+    const cv = cleanCV();
+    cv.experience[0].description += "\n- Managed [budget]";
+    expect(runChecks(cv).score).toBe(base - 2);
+    cv.experience[1].description += "\n- Managed [budget]";
+    cv.projects[0].description += "\n- Tested [what]";
+    cv.summary += " Holds [qualification].";
+    expect(find(runChecks(cv).items, "unfilledBlank")).toHaveLength(4);
+    expect(runChecks(cv).score).toBe(base - 6);
+  });
+
+  it("ignores brackets that aren't blanks, and hidden sections", () => {
+    const cv = cleanCV();
+    cv.experience[0].description += "\n- Cited in a published report [1]";
+    expect(find(runChecks(cv).items, "unfilledBlank")).toEqual([]);
+    cv.projects[0].description += "\n- Tested [what]";
+    cv.meta.hiddenSections = [...cv.meta.hiddenSections, "projects"];
+    expect(find(runChecks(cv).items, "unfilledBlank")).toEqual([]);
+  });
+
+  it("has a message for one and for several blanks in both languages", () => {
+    expect(checksEn.rules.unfilledBlank.other).toContain("{count}");
+    expect(checksId.rules.unfilledBlank.other).toContain("{count}");
+  });
+});
+
 describe("runChecks: skills and other sections", () => {
   it("flags missing skills", () => {
     const cv = cleanCV();

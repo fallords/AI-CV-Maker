@@ -283,9 +283,10 @@ const en = {
         title: "Fill in your CV",
         body: [
           "Open the CV Builder and fill in the sections that apply to you. Every field is optional, and empty sections are left out of the CV.",
-          "Besides work experience, education, projects, skills and certifications, there are sections for organisations and volunteering, awards, languages, references and interests. For anything else, such as courses or publications, use “Add custom section” and give it your own title.",
+          "Besides work experience, education, projects, skills and certifications, there are sections for organisations and volunteering, awards, languages, references and interests. For anything else, such as courses or publications, go to “Add a section” under the sections, choose “Custom section” and give it your own title.",
           "Use the “Add …” buttons to add entries and the arrow buttons to change their order. Most people put the most recent entry first.",
           "In description fields, write one point per line. A line that starts with “-” becomes a bullet point.",
+          "Next to descriptions and the summary, you can add an example line: a starter with [blanks] to replace with your own details.",
         ],
       },
       {

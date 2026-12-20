@@ -111,6 +111,11 @@ const checks = {
       "Only {count} of {total} points start with an action verb. Starting with verbs such as “Led”, “Built” or “Improved” makes each point clearer.",
     noNumbers:
       "None of your work experience points include a number. If you have real figures, such as team size, volume or time saved, add them. Leave out anything you can’t back up.",
+    /** An example line still has a [blank] in it. {count}: blanks left. */
+    unfilledBlank: {
+      one: "There’s still a [blank] to fill in. Replace it with your own details, or delete the example line if it doesn’t apply to you.",
+      other: "There are still {count} [blanks] to fill in. Replace them with your own details, or delete any example line that doesn’t apply to you.",
+    },
     noSkills: "Add a few skills that are relevant to the jobs you’re applying for.",
     duplicateSkill: "“{name}” is listed more than once in your skills.",
     invalidProjectUrl: "Check the project URL. It isn’t a valid web address.",

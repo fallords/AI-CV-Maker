@@ -278,9 +278,10 @@ const id: Dictionary = {
         title: "Mengisi CV",
         body: [
           "Buka Pembuat CV, lalu isi bagian yang sesuai dengan Anda. Semua kolom boleh dikosongkan, dan bagian yang kosong tidak akan muncul di CV.",
-          "Selain pengalaman kerja, pendidikan, proyek, keahlian, dan sertifikasi, ada juga bagian untuk pengalaman organisasi, penghargaan, bahasa, referensi, dan minat. Untuk hal lain, misalnya kursus atau publikasi, gunakan “Tambah bagian sendiri”, lalu beri judul yang Anda inginkan.",
+          "Selain pengalaman kerja, pendidikan, proyek, keahlian, dan sertifikasi, ada juga bagian untuk pengalaman organisasi, penghargaan, bahasa, referensi, dan minat. Untuk hal lain, misalnya kursus atau publikasi, buka “Tambah bagian” di bawah daftar bagian, pilih “Bagian sendiri”, lalu beri judul yang Anda inginkan.",
           "Gunakan tombol “Tambah …” untuk menambah entri dan tombol panah untuk mengubah urutannya. Biasanya entri terbaru diletakkan paling atas.",
           "Di kolom deskripsi, tulis satu poin per baris. Baris yang diawali “-” akan menjadi butir.",
+          "Di samping kolom deskripsi dan ringkasan, Anda bisa menambahkan contoh kalimat dengan [isian] untuk diganti dengan data Anda sendiri.",
         ],
       },
       {

@@ -12,6 +12,21 @@ const sections: typeof en = {
     body: "Tambahkan hanya yang membantu untuk lowongan yang Anda lamar. Kebanyakan CV cukup dengan bagian di atas.",
     custom: "Bagian sendiri",
   },
+  phrases: {
+    trigger: {
+      experience: "Tambah contoh kalimat",
+      projects: "Tambah contoh kalimat",
+      organizations: "Tambah contoh kalimat",
+      summary: "Tambah contoh kalimat",
+    },
+    panel: {
+      experience: "Contoh kalimat untuk pengalaman kerja",
+      projects: "Contoh kalimat untuk proyek",
+      organizations: "Contoh kalimat untuk pengalaman organisasi",
+      summary: "Contoh kalimat untuk ringkasan",
+    },
+    hint: "Ganti setiap [isian] dengan data Anda sendiri.",
+  },
   listLimit: "Bagian ini sudah mencapai batas {max} entri.",
   languages: {
     title: "Bahasa",

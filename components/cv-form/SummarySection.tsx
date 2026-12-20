@@ -1,8 +1,8 @@
 "use client";
 
 import { fmt, useI18n } from "@/lib/i18n";
-import { TextAreaField } from "../ui/Field";
 import { AiSummaryAssist } from "./AiSummaryAssist";
+import { PhraseTextArea } from "./PhraseTextArea";
 import type { SectionProps } from "./types";
 
 const SOFT_LIMIT = 800;
@@ -13,7 +13,9 @@ export function SummarySection({ cv, dispatch }: SectionProps) {
   const hint = fmt(count > SOFT_LIMIT ? t.form.summary.tooLong : t.form.summary.guidance, { count });
   return (
     <div>
-      <TextAreaField
+      <PhraseTextArea
+        group="summary"
+        language={cv.meta.cvLanguage}
         field="summary"
         label={t.form.summary.label}
         value={cv.summary}

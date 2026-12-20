@@ -18,6 +18,25 @@ const sections = {
     body: "Only add what helps with the job you’re applying for. Most CVs need just the sections above.",
     custom: "Custom section",
   },
+  /**
+   * "Add an example line" next to description fields and the summary: fill-in starters
+   * from lib/phrases.ts, in the CV's language. `trigger` and `panel` are per field.
+   */
+  phrases: {
+    trigger: {
+      experience: "Add an example line",
+      projects: "Add an example line",
+      organizations: "Add an example line",
+      summary: "Add an example sentence",
+    },
+    panel: {
+      experience: "Example lines for work experience",
+      projects: "Example lines for projects",
+      organizations: "Example lines for organisations and volunteering",
+      summary: "Example sentences for your summary",
+    },
+    hint: "Replace each [blank] with your own details.",
+  },
   /** Shown when a list reaches its entry limit. */
   listLimit: "This section has reached the limit of {max} entries.",
   languages: {

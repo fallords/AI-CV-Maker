@@ -37,6 +37,7 @@ import {
 } from "./cv-sections";
 import { isValidEmail, isValidMonthRange, isValidUrl } from "./cv-validation";
 import { contrastOnWhite } from "./doc-style";
+import { findBlanks } from "./phrases";
 
 export type CheckLevel = "error" | "warning" | "tip";
 /** Severity order used for sorting and grouping. */
@@ -72,6 +73,7 @@ export const CHECK_RULES = [
   "longLines",
   "fewActionVerbs",
   "noNumbers",
+  "unfilledBlank",
   // Skills and other sections
   "noSkills",
   "duplicateSkill",
@@ -153,6 +155,8 @@ export const CHECK_FIELDS: Partial<Record<CheckRule, string>> = {
   noBullets: "description",
   firstPerson: "description",
   longLines: "description",
+  // The summary's finding points at "summary" instead (set per finding).
+  unfilledBlank: "description",
   noDates: "startDate",
   noStartDate: "startDate",
   noEndDate: "endDate",
@@ -213,6 +217,7 @@ const QUALITY_PENALTY: Partial<Record<CheckRule, { each: number; cap: number }>>
   longLines: { each: 1, cap: 3 },
   fewActionVerbs: { each: 3, cap: 3 },
   noNumbers: { each: 2, cap: 2 },
+  unfilledBlank: { each: 2, cap: 6 },
   duplicateSkill: { each: 1, cap: 3 },
   invalidProjectUrl: { each: 2, cap: 6 },
   invalidReferenceEmail: { each: 2, cap: 6 },
@@ -472,6 +477,8 @@ interface Draft {
   area: CheckArea;
   itemId?: string;
   params?: Record<string, string | number>;
+  /** Overrides CHECK_FIELDS for this finding. */
+  field?: string;
   /** Completeness weight lost, or a quality penalty (capped per rule). */
   penalty: number;
   /** Sort position: area, then entry index, then insertion order. */
@@ -527,7 +534,7 @@ export function runChecks(cv: CVData, opts: { pages?: number } = {}): CheckResul
     level: CheckLevel,
     area: CheckArea,
     penalty: number,
-    extra: { entry?: Entry; params?: Record<string, string | number> } = {},
+    extra: { entry?: Entry; params?: Record<string, string | number>; field?: string } = {},
   ) => {
     const areaRank =
       area === "personal" ? -1 : area === "design" ? order.length + 1 : (rankOf.get(area) ?? order.length);
@@ -542,6 +549,7 @@ export function runChecks(cv: CVData, opts: { pages?: number } = {}): CheckResul
       area,
       itemId: extra.entry?.id,
       params: Object.keys(params).length > 0 ? params : undefined,
+      field: extra.field,
       penalty,
       areaRank,
       entryRank: extra.entry ? extra.entry.rank : -1,
@@ -678,8 +686,21 @@ export function runChecks(cv: CVData, opts: { pages?: number } = {}): CheckResul
     for (const { item, entry } of items) checkDates(key, entry, item, "orderOnly");
   }
 
+  /* Example lines (lib/phrases.ts) whose [blanks] haven't been replaced yet. */
+  const blanks = (area: SectionKey, text: string, entry?: Entry) => {
+    const count = findBlanks(text).length;
+    if (count === 0) return;
+    add("unfilledBlank", "warning", area, quality("unfilledBlank"), {
+      entry,
+      params: { count },
+      field: entry ? undefined : "summary",
+    });
+  };
+  if (visibleFilled("summary")) blanks("summary", summary);
+
   /* Writing: first person and very long lines, per entry. */
   const writing = (area: SectionKey, entry: Entry, text: string) => {
+    blanks(area, text, entry);
     const { lines } = descriptionLines(text);
     const firstPerson = lines.filter(startsWithFirstPerson);
     if (firstPerson.length > 0) {
@@ -820,7 +841,7 @@ function finish(drafts: Draft[]): CheckResult {
         area: d.area,
       };
       if (d.itemId) item.itemId = d.itemId;
-      const field = CHECK_FIELDS[d.rule];
+      const field = d.field ?? CHECK_FIELDS[d.rule];
       if (field) item.field = field;
       if (d.params) item.params = d.params;
       return item;
