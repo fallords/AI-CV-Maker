@@ -34,7 +34,7 @@ const docs = {
     /** Opens “Your documents” with the new cover letter setup shown. */
     newLetter: "New cover letter…",
     /** Opens “Your documents”. */
-    allDocs: "All documents…",
+    allDocs: "Your documents…",
     rename: "Rename",
     duplicate: "Duplicate",
     delete: "Delete",

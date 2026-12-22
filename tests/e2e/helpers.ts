@@ -117,8 +117,9 @@ export function sectionHeader(page: Page, title: string) {
 }
 
 /**
- * Opens a section of the CV form (an accordion: one panel at a time) by its title and
- * returns the section, e.g. `await openSection(page, "Work experience")`.
+ * Opens a section of the CV form, or a part of the cover letter form (both accordions: one
+ * panel at a time), by its title and returns the section, e.g.
+ * `await openSection(page, "Work experience")` or `await openSection(page, "Recipient")`.
  */
 export async function openSection(page: Page, title: string) {
   const header = sectionHeader(page, title);

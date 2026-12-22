@@ -110,9 +110,15 @@ const en = {
     downloadPdf: "Download PDF",
     more: "More",
     dismiss: "Dismiss",
+    /** Phones: the button that shows the template and language selects. Its accessible name is `settingsLabel`. */
+    settings: "Settings",
+    settingsLabel: "Document settings",
     status: {
       saved: "Saved on this device",
       unsaved: "Unsaved changes…",
+      /** Phones, where the status shares a line with the buttons. */
+      savedShort: "Saved",
+      unsavedShort: "Saving…",
     },
     messages: {
       saved: "Saved on this device.",
@@ -277,6 +283,8 @@ const en = {
   },
   help: {
     title: "How to use the CV builder",
+    /** Heading of the in-page contents list beside the instructions (wide screens). */
+    contents: "On this page",
     intro: "Instructions for writing CVs and cover letters in the builder, including the print settings for each browser.",
     sections: [
       {
@@ -387,7 +395,7 @@ const en = {
       {
         title: "What is sent over the internet",
         body: [
-          "When you load the website, its files come from the hosting provider (for example, Cloudflare). Like any web host, it may keep standard technical logs such as your IP address and browser type.",
+          "When you load the website, its files come from the hosting provider (for example, Vercel). Like any web host, it may keep standard technical logs such as your IP address and browser type.",
           "The content of your CVs and cover letters isn’t sent anywhere. The CV check runs in your browser. PDF files are created by your own browser’s print function.",
           "Word, plain text and JSON files are created in your browser and downloaded straight to your device.",
         ],

@@ -28,3 +28,11 @@ export function copyName(name: string, template: string): string {
   const base = name.length > room ? `${name.slice(0, room - 1).trimEnd()}…` : name;
   return fmt(template, { name: base });
 }
+
+/** True when `name` already holds the kind label as a word, in any case ("Untitled CV", "cover letter – Acme"). */
+export function namesKind(name: string, kind: string): boolean {
+  const at = name.toLocaleLowerCase().indexOf(kind.toLocaleLowerCase());
+  if (at < 0) return false;
+  const isLetter = (ch: string | undefined) => ch !== undefined && /[\p{L}\p{N}]/u.test(ch);
+  return !isLetter(name[at - 1]) && !isLetter(name[at + kind.length]);
+}

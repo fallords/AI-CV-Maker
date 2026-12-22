@@ -85,10 +85,15 @@ responsibility responsible role roles salary seeking self-motivated skill skille
 team teams time understanding week weeks willing work worked working works year years yrs com www http https
 fast-paced dynamic ensure ensuring various type nice write build create provide perform assist handle resume cover
 letter send submit interested
+run runs running present presents presenting insight insights senior junior mid-level entry-level deliver delivers
+delivering delivered drive drives driving support supports supporting supported manage manages managing managed
+collaborate collaborating closely cross-functional day-to-day hands-on ongoing regular regularly
 bekerja berpengalaman bersedia calon diutamakan gaji hari jawab kandidat kemampuan kerja kesempatan kriteria kualifikasi
 lamar lamaran lowongan mampu memiliki menguasai minimal pelamar pengalaman perusahaan persyaratan posisi pria wanita
 syarat tahun tanggung tim tugas usia maksimal baik sesuai mencari dicari dibutuhkan diharapkan bidang membuat membantu
-melakukan menjadi memberikan mengikuti terbuka segera menarik kirim kirimkan berminat`;
+melakukan menjadi memberikan mengikuti terbuka segera menarik kirim kirimkan berminat
+menjalankan menyajikan mendukung mengelola melaksanakan memastikan menangani mendorong menghasilkan menggunakan
+bekerjasama berkoordinasi wawasan junior senior`;
 
 const toSet = (...lists: string[]) => new Set(lists.join(" ").split(/\s+/).filter(Boolean));
 
@@ -197,7 +202,9 @@ interface Token {
 
 const TOKEN_RE =
   /(?<![\p{L}\p{N}])\.net(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])[\p{L}\p{N}]{1,2}\/[\p{L}\p{N}]{1,2}(?![\p{L}\p{N}/])|[\p{L}\p{N}][\p{L}\p{N}+#.'’-]*/giu;
-const URL_EMAIL_RE = /\bhttps?:\/\/\S+|\bwww\.\S+|\S+@\S+\.\S+/gi;
+// No part may contain "@" or space, and an address starts only after a space, "@" or the start of the
+// text, so long runs ("a@a@a@…", "aaaa…") are matched in linear time instead of polynomial.
+const URL_EMAIL_RE = /\bhttps?:\/\/\S+|\bwww\.\S+|(?<![^\s@])[^\s@]+@[^\s@]+\.[^\s@]+/gi;
 
 /** Removes trailing sentence punctuation and possessives from a token. */
 function trimToken(raw: string): string {
@@ -284,12 +291,16 @@ interface Candidate {
   /** Display forms: mid-sentence first, then any. */
   midSentence?: string;
   anyForm: string;
+  /** Every occurrence starts with a capital letter. */
+  allCapital: boolean;
 }
 
 function displayTerm(c: Candidate): string {
   if (c.midSentence !== undefined) return c.midSentence;
   // Only sentence-initial occurrences: a capital first letter alone says nothing.
   if (/\p{Lu}/u.test(c.anyForm.slice(1))) return c.anyForm;
+  // …but a word capitalised every time it occurs, more than once, is a name ("Kubernetes. Kubernetes.").
+  if (c.allCapital && c.count >= 2) return c.anyForm;
   return c.anyForm.toLowerCase();
 }
 
@@ -314,10 +325,11 @@ export function extractKeywords(adText: string, skillNames: readonly string[] = 
   const note = (key: string, words: number, form: string, midSentence: boolean, index: number, by = 1) => {
     let c = candidates.get(key);
     if (!c) {
-      c = { key, words, count: 0, first: index, anyForm: form };
+      c = { key, words, count: 0, first: index, anyForm: form, allCapital: true };
       candidates.set(key, c);
     }
     c.count += by;
+    if (!/^\p{Lu}/u.test(form)) c.allCapital = false;
     if (midSentence && c.midSentence === undefined) c.midSentence = form;
   };
 

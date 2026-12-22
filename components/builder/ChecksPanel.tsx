@@ -7,6 +7,7 @@ import {
   runChecks,
   scoreBand,
   type CheckItem,
+  type CheckResult,
   type CheckLevel,
 } from "@/lib/cv-checks";
 import { isCVEmpty, type CVData, type Language } from "@/lib/cv-schema";
@@ -32,6 +33,11 @@ export interface ChecksPanelProps {
    * field, or for design findings a Design tab control ("accent", "fontSize").
    */
   onJump: (target: string, itemId?: string, field?: string) => void;
+  /** The checks already run for `cv` and `pages` (the builder runs them once for the tab badge too). */
+  result?: CheckResult;
+  /** The pasted job ad, kept by the parent (see JobMatch). */
+  jobAd?: string;
+  onJobAdChange?: (ad: string) => void;
 }
 
 /** Round status dot before each finding (decorative; the level is also read out). */
@@ -87,12 +93,12 @@ function countsText(items: readonly CheckItem[], t: Dictionary): string {
  * by severity. Every finding is a button that jumps to the place where it can be fixed.
  * Everything runs locally.
  */
-export function ChecksPanel({ cv, pages, onJump }: ChecksPanelProps) {
+export function ChecksPanel({ cv, pages, onJump, result: given, jobAd, onJobAdChange }: ChecksPanelProps) {
   const { t, lang } = useI18n();
   const c = t.checks;
   const id = useId();
   const empty = isCVEmpty(cv);
-  const result = useMemo(() => runChecks(cv, pages > 0 ? { pages } : {}), [cv, pages]);
+  const result = useMemo(() => given ?? runChecks(cv, pages > 0 ? { pages } : {}), [given, cv, pages]);
   const { score, items } = result;
   const band = scoreBand(score);
 
@@ -133,7 +139,7 @@ export function ChecksPanel({ cv, pages, onJump }: ChecksPanelProps) {
               aria-valuemax={100}
               aria-valuenow={score}
               aria-valuetext={fmt(c.score.valueText, { score })}
-              className="mt-4 h-1.5 w-full max-w-md overflow-hidden bg-line"
+              className="mt-4 h-1.5 w-full overflow-hidden bg-line"
             >
               <div className="h-full bg-fg" style={{ width: `${score}%` }} />
             </div>
@@ -188,7 +194,7 @@ export function ChecksPanel({ cv, pages, onJump }: ChecksPanelProps) {
             })
           )}
 
-          <JobMatch cv={cv} />
+          <JobMatch cv={cv} ad={jobAd} onAdChange={onJobAdChange} />
         </>
       )}
     </section>

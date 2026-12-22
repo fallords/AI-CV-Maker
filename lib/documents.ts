@@ -101,7 +101,8 @@ export function isDocEmpty(doc: AnyDoc): boolean {
 
 /**
  * CV: the full name, or "Untitled CV" / "CV tanpa judul".
- * Letter: "Cover letter" / "Surat lamaran", plus " – Company" when a recipient company is set.
+ * Letter: "Cover letter" / "Surat lamaran", plus " – Company" when a recipient company is set,
+ * else " – Sender name" when the sender's name is known.
  */
 export function defaultDocName(doc: AnyDoc, lang: Language): string {
   if (doc.kind === "cv") {
@@ -109,8 +110,8 @@ export function defaultDocName(doc: AnyDoc, lang: Language): string {
     return clean(name) || (lang === "id" ? "CV tanpa judul" : "Untitled CV");
   }
   const base = lang === "id" ? "Surat lamaran" : "Cover letter";
-  const company = doc.data.recipient.company.trim();
-  return clean(company ? `${base} – ${company}` : base);
+  const detail = doc.data.recipient.company.trim() || doc.data.sender.fullName.trim();
+  return clean(detail ? `${base} – ${detail}` : base);
 }
 
 /** File name without extension: "Jane_Doe_CV" / "Jane_Doe_Cover_Letter" ("CV" / "Cover_Letter" without a name). */

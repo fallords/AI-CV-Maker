@@ -8,6 +8,8 @@
 const letter = {
   /** Accessible name of the letter preview (DocumentPreview). Keep. */
   previewLabel: "Cover letter preview",
+  /** Above the form: how many of its four parts have something in them. */
+  progress: "{done} of {total} parts filled",
   sender: {
     title: "Your details",
     intro: "Shown at the top of the letter.",

@@ -6,8 +6,8 @@ import { DocumentPreview } from "@/components/cv-preview/DocumentPreview";
 import { LetterForm } from "@/components/letter/LetterForm";
 import { PrintRoot } from "@/components/templates/PrintRoot";
 import { ConfirmDialog } from "@/components/ui/Dialog";
-import { Check, Chevron } from "@/components/ui/Icons";
-import { btn } from "@/components/ui/styles";
+import { Check, Chevron, Dots } from "@/components/ui/Icons";
+import { btn, selectChevron } from "@/components/ui/styles";
 import { DESIGN_TARGET, runChecks, scoreBand, type ScoreBand } from "@/lib/cv-checks";
 import { cvReducer, type CVAction } from "@/lib/cv-reducer";
 import { LANGUAGES, TEMPLATE_IDS, createEmptyCV, isCVEmpty, type CVData, type Language, type TemplateId } from "@/lib/cv-schema";
@@ -40,7 +40,7 @@ import { createEmptyLetter } from "@/lib/letter-schema";
 import { isStorageAvailable } from "@/lib/storage";
 import { ChecksPanel } from "./ChecksPanel";
 import { DesignPanel } from "./DesignPanel";
-import { copyName, followingName } from "./doc-names";
+import { copyName, followingName, namesKind } from "./doc-names";
 import { DocumentsDialog, RenameDialog, type DeleteDocResult } from "./DocumentsDialog";
 import { DownloadMenu } from "./DownloadMenu";
 import { MenuButton, menuItem, menuItemDanger } from "./MenuButton";
@@ -155,8 +155,12 @@ export function BuilderApp() {
     run: () => void;
   } | null>(null);
   const [mobileTab, setMobileTab] = useState<MobileTab>("edit");
+  // Phones: whether the template and language selects are shown.
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [editorTab, setEditorTab] = useState<EditorTab>("content");
   const [pages, setPages] = useState(0);
+  // The job ad pasted in the Check tab: kept while the tab is closed, only in memory (never stored).
+  const [jobAd, setJobAd] = useState("");
   // Dialogs get a new key each time they open, so their state starts fresh.
   const [docsDialog, setDocsDialog] = useState({ open: false, key: 0, letter: false });
   const [renameDialog, setRenameDialog] = useState({ open: false, key: 0 });
@@ -296,6 +300,8 @@ export function BuilderApp() {
   const activate = useCallback(
     (id: string | null, next: AnyDoc, m: DocMeta | null, savedAt: string | null = null) => {
       cancelPendingSave();
+      // The ad was pasted for this document; another one starts without it.
+      if (id === null || id !== activeIdRef.current) setJobAd("");
       savedRef.current = next;
       docRef.current = next;
       baseRef.current = savedAt;
@@ -354,7 +360,9 @@ export function BuilderApp() {
     } else if (opened) {
       activate(opened.id, opened.doc, opened.meta, opened.savedAt);
       const name = opened.meta.name;
-      if (!isDocEmpty(opened.doc)) setNotice({ kind: "info", text: (d) => fmt(d.builder.messages.recovered, { name }) });
+      // Not on phones, where it would push the form further down; the switcher names the document anyway.
+      if (!isDocEmpty(opened.doc))
+        setNotice({ kind: "info", text: (d) => fmt(d.builder.messages.recovered, { name }), phones: false });
     } else {
       activate(null, freshCV(), null);
     }
@@ -834,7 +842,7 @@ export function BuilderApp() {
   const storageProblem = saveState === "unavailable" || saveState === "quota" || saveState === "conflict";
 
   const toolbarSelectClass =
-    "mt-1 min-h-10 rounded-[3px] border border-control-line bg-raised px-2 text-sm text-fg transition-colors hover:border-fg";
+    `mt-1 min-h-10 rounded-[3px] border border-control-line bg-raised pl-3 text-sm text-fg transition-colors hover:border-fg ${selectChevron}`;
   // Shown panels fade in, but only once the person has switched tabs or edited (not on page load).
   const fadeIn = interacted ? "motion-fade" : "";
 
@@ -872,6 +880,7 @@ export function BuilderApp() {
   const switcherLabelId = `${ids}-switcher-label`;
   const switcherId = `${ids}-switcher`;
   const languageHintId = `${ids}-language-hint`;
+  const settingsId = `${ids}-settings`;
   const languageHint = isCV ? b.cvLanguageHint : dt.letterLanguageHint;
   // Below lg the preview is a tab. While the Edit tab is shown it stays laid out (invisible,
   // inert, hidden from assistive technology), so its page count, which the Check tab uses,
@@ -885,74 +894,105 @@ export function BuilderApp() {
           Toolbar. Its z-index must beat the sticky Edit/Preview bar below it, or the menus
           that open from here (download formats, More) slide under that bar on phones.
         */}
-        <div className={`relative z-30 bg-surface ${PAPER_SHADOW} lg:sticky lg:top-0`}>
+        {/* Below lg the Edit/Preview switch continues this sheet, so the shadow is drawn under that. */}
+        <div className={`relative z-30 bg-surface ${PAPER_SHADOW} max-lg:shadow-none lg:sticky lg:top-0`}>
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-end gap-3 px-4 py-3">
             <div className="flex min-w-0 flex-auto flex-wrap items-end gap-3">
-              <div className="flex w-full min-w-0 flex-col text-sm text-fg-muted sm:w-auto sm:max-w-[20rem]">
-                <span id={switcherLabelId}>{dt.switcher.label}</span>
+              <div className="flex w-full min-w-0 items-end gap-2 sm:w-auto sm:max-w-[20rem]">
+                <div className="flex min-w-0 flex-1 flex-col text-sm text-fg-muted">
+                  <span id={switcherLabelId}>{dt.switcher.label}</span>
+                  <button
+                    ref={switcherRef}
+                    id={switcherId}
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-labelledby={`${switcherLabelId} ${switcherId}`}
+                    title={dt.switcher.hint}
+                    className="mt-1 flex min-h-10 min-w-0 items-center gap-2 rounded-[3px] border border-control-line bg-raised px-2 text-left text-sm text-fg transition-colors hover:border-fg"
+                    onClick={() => openDocsDialog()}
+                    data-testid="document-switcher"
+                  >
+                    <span className="min-w-0 truncate">{docName}</span>
+                    {/* The kind, unless the name already says it ("Cover letter – Acme", "Untitled CV"). */}
+                    {!namesKind(docName, kindLabel) && (
+                      <span className="shrink-0 text-sm text-fg-muted">{kindLabel}</span>
+                    )}
+                    <Chevron width={16} height={16} className="ml-auto shrink-0 text-fg-muted" />
+                  </button>
+                </div>
+                {/* Phones: the template and language sit behind this disclosure, to keep the form near the top. */}
                 <button
-                  ref={switcherRef}
-                  id={switcherId}
                   type="button"
-                  aria-haspopup="dialog"
-                  aria-labelledby={`${switcherLabelId} ${switcherId}`}
-                  title={dt.switcher.hint}
-                  className="mt-1 flex min-h-10 min-w-0 items-center gap-2 rounded-[3px] border border-control-line bg-raised px-2 text-left text-sm text-fg transition-colors hover:border-fg"
-                  onClick={() => openDocsDialog()}
-                  data-testid="document-switcher"
+                  className={`${btn.secondary} shrink-0 px-3 sm:hidden`}
+                  aria-expanded={settingsOpen}
+                  aria-controls={settingsId}
+                  aria-label={b.settingsLabel}
+                  onClick={() => setSettingsOpen((o) => !o)}
+                  data-testid="document-settings-toggle"
                 >
-                  <span className="min-w-0 truncate">{docName}</span>
-                  <span className="shrink-0 text-sm text-fg-muted">{kindLabel}</span>
-                  <Chevron width={16} height={16} className="ml-auto shrink-0 text-fg-muted" />
+                  {b.settings}
+                  <Chevron
+                    width={16}
+                    height={16}
+                    className={`motion-safe:transition-transform motion-safe:duration-150 ${settingsOpen ? "rotate-180" : ""}`}
+                  />
                 </button>
               </div>
-              <label className="flex flex-col text-sm text-fg-muted">
-                {b.template}
-                <select
-                  className={toolbarSelectClass}
-                  value={template}
-                  onChange={(e) => {
-                    const patch = { template: e.target.value as TemplateId };
-                    if (doc.kind === "cv") cvDispatch({ type: "setMeta", patch });
-                    else letterDispatch({ type: "setMeta", patch });
-                  }}
-                >
-                  {TEMPLATE_IDS.map((id) => (
-                    <option key={id} value={id}>
-                      {t.templates[id].name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {/* The hint is the select's description, so touch, keyboard and screen reader users get it too. */}
-              <label className="flex flex-col text-sm text-fg-muted" title={languageHint}>
-                {isCV ? b.cvLanguage : dt.letterLanguage}
-                <select
-                  className={toolbarSelectClass}
-                  value={docLang}
-                  aria-describedby={languageHintId}
-                  onChange={(e) => {
-                    const value = e.target.value as Language;
-                    if (doc.kind === "cv") cvDispatch({ type: "setMeta", patch: { cvLanguage: value } });
-                    else letterDispatch({ type: "setMeta", patch: { language: value } });
-                  }}
-                >
-                  {LANGUAGES.map((l) => (
-                    <option key={l} value={l}>
-                      {b.languageNames[l]}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div
+                id={settingsId}
+                className={`flex-wrap items-end gap-3 max-sm:w-full ${settingsOpen ? "flex" : "hidden sm:flex"}`}
+              >
+                <label className="flex flex-col text-sm text-fg-muted max-sm:min-w-0 max-sm:flex-1">
+                  {b.template}
+                  <select
+                    className={toolbarSelectClass}
+                    value={template}
+                    onChange={(e) => {
+                      const patch = { template: e.target.value as TemplateId };
+                      if (doc.kind === "cv") cvDispatch({ type: "setMeta", patch });
+                      else letterDispatch({ type: "setMeta", patch });
+                    }}
+                  >
+                    {TEMPLATE_IDS.map((id) => (
+                      <option key={id} value={id}>
+                        {t.templates[id].name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {/* The hint is the select's description, so touch, keyboard and screen reader users get it too. */}
+                <label className="flex flex-col text-sm text-fg-muted max-sm:min-w-0 max-sm:flex-1" title={languageHint}>
+                  {isCV ? b.cvLanguage : dt.letterLanguage}
+                  <select
+                    className={toolbarSelectClass}
+                    value={docLang}
+                    aria-describedby={languageHintId}
+                    onChange={(e) => {
+                      const value = e.target.value as Language;
+                      if (doc.kind === "cv") cvDispatch({ type: "setMeta", patch: { cvLanguage: value } });
+                      else letterDispatch({ type: "setMeta", patch: { language: value } });
+                    }}
+                  >
+                    {LANGUAGES.map((l) => (
+                      <option key={l} value={l}>
+                        {b.languageNames[l]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
               <span id={languageHintId} className="sr-only">
                 {languageHint}
               </span>
             </div>
             <div className="flex w-full flex-wrap items-center gap-x-2 gap-y-2 sm:ml-auto sm:w-auto">
-              {/* The one save status, at every width (its own line on phones). */}
+              {/*
+                The one save status, at every width. On phones it shares the line with the buttons
+                in a short form; a storage problem gets its own line there.
+              */}
               <p
-                className={`flex items-center gap-1.5 text-sm max-sm:w-full max-sm:empty:hidden sm:mr-2 ${
-                  storageProblem ? "text-danger-text sm:max-w-[22rem]" : "text-fg-muted"
+                className={`flex items-center gap-1.5 text-sm max-sm:empty:hidden sm:mr-2 ${
+                  storageProblem ? "text-danger-text max-sm:w-full sm:max-w-[22rem]" : "text-fg-muted max-sm:mr-auto"
                 }`}
                 role="status"
                 data-testid="save-status"
@@ -968,7 +1008,14 @@ export function BuilderApp() {
                     {saveState === "dirty" && (
                       <span key="dirty" aria-hidden="true" className="mx-1 size-1.5 shrink-0 rounded-full bg-fg motion-pulse" />
                     )}
-                    {statusText}
+                    {saveState === "saved" || saveState === "dirty" ? (
+                      <>
+                        <span className="sm:hidden">{saveState === "saved" ? b.status.savedShort : b.status.unsavedShort}</span>
+                        <span className="max-sm:hidden">{statusText}</span>
+                      </>
+                    ) : (
+                      statusText
+                    )}
                   </>
                 )}
               </p>
@@ -976,11 +1023,14 @@ export function BuilderApp() {
               <button type="button" className={`${btn.secondary} max-sm:hidden`} onClick={onSaveNow}>
                 {b.saveNow}
               </button>
+              {/* On phones "More" is a dots button (named "More" for assistive technology), so the save status, More and Download PDF fit on one line. */}
               <MenuButton
-                triggerClassName={`${btn.secondary} shrink-0`}
+                triggerClassName={`${btn.secondary} shrink-0 max-sm:w-10 max-sm:px-0`}
                 triggerContent={
                   <>
-                    {b.more} <Chevron width={16} height={16} />
+                    <span className="max-sm:sr-only">{b.more}</span>{" "}
+                    <Chevron width={16} height={16} className="max-sm:hidden" />
+                    <Dots width={20} height={20} className="sm:hidden" />
                   </>
                 }
                 panelLabel={dt.actions.label}
@@ -1029,21 +1079,24 @@ export function BuilderApp() {
         </div>
 
         {/*
-          Mobile: switch between editor and preview instead of a cramped split screen. Folder
-          tabs on the kraft board, kept at the top while the page scrolls.
+          Mobile: switch between editor and preview instead of a cramped split screen. A
+          two-way switch on the toolbar's paper, kept at the top while the page scrolls.
         */}
-        <Tabs
-          label={b.title}
-          tabs={(["edit", "preview"] as const).map((key) => ({
-            key,
-            label: b.tabs[key],
-            tabId: `tab-${key}`,
-            panelId: `panel-${key}`,
-          }))}
-          selected={mobileTab}
-          onSelect={selectMobileTab}
-          className="sticky top-0 z-20 bg-canvas px-4 pt-3 shadow-[0_2px_0_var(--color-kraft-deep)] lg:hidden"
-        />
+        <div className={`sticky top-0 z-20 bg-surface px-4 pt-1 pb-3 ${PAPER_SHADOW} lg:hidden`}>
+          <Tabs
+            segmented
+            label={b.title}
+            tabs={(["edit", "preview"] as const).map((key) => ({
+              key,
+              label: b.tabs[key],
+              tabId: `tab-${key}`,
+              panelId: `panel-${key}`,
+            }))}
+            selected={mobileTab}
+            onSelect={selectMobileTab}
+            className="mx-auto max-w-md"
+          />
+        </div>
 
         {conflict && (
           <div className="motion-enter mx-auto w-full max-w-[1600px] px-4 pt-3">
@@ -1071,7 +1124,12 @@ export function BuilderApp() {
           comes in (except the ones shown while the page loads).
         */}
         {notice && (
-          <div key={notice.id} className={`mx-auto w-full max-w-[1600px] px-4 pt-3 ${notice.enter ? "motion-enter" : ""}`}>
+          <div
+            key={notice.id}
+            className={`mx-auto w-full max-w-[1600px] px-4 pt-3 ${notice.enter ? "motion-enter" : ""} ${
+              notice.phones === false ? "max-sm:hidden" : ""
+            }`}
+          >
             <div
               role={notice.kind === "error" ? "alert" : "status"}
               className={`flex items-baseline justify-between gap-4 text-sm text-fg ${
@@ -1160,7 +1218,14 @@ export function BuilderApp() {
                       className={fadeIn}
                     >
                       {editorTab === "check" && doc.kind === "cv" && (
-                        <ChecksPanel cv={doc.data} pages={pages} onJump={onJump} />
+                        <ChecksPanel
+                          cv={doc.data}
+                          pages={pages}
+                          onJump={onJump}
+                          result={checkResult ?? undefined}
+                          jobAd={jobAd}
+                          onJobAdChange={setJobAd}
+                        />
                       )}
                     </div>
                   )}

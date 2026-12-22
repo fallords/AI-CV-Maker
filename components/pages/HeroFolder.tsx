@@ -14,7 +14,7 @@ import "./landing.css";
 const A4_PX = 793.7;
 
 /** The template's own colour, then four presets from the Design tab. */
-const HERO_ACCENTS = ["default", "ink", "prussian", "forest", "burgundy"] as const;
+const HERO_ACCENTS = ["default", "ink", "plum", "forest", "burgundy"] as const;
 type HeroAccent = (typeof HERO_ACCENTS)[number];
 
 type Phase = "armed" | "playing" | "done";

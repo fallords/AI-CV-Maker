@@ -76,7 +76,8 @@ const design = {
     /** Accessible name of the toggle; starts with the visible text. */
     showLabel: "Show {name}",
     hiddenNote: "Hidden from the CV",
-    emptyNote: "Nothing filled in yet, so it doesn’t appear on the CV",
+    /** Under the list: the sections with nothing filled in, which can't be on the CV yet. */
+    notYet: "Not on the CV yet, as nothing is filled in: {names}.",
     untitled: "Untitled section",
     reset: "Reset to template order",
     moved: "{name} moved to position {position} of {total}.",

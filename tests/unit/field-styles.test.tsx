@@ -11,13 +11,16 @@ const noop = () => {};
 const classes = (className: string) => className.split(/\s+/);
 
 describe("form control padding", () => {
-  // Browsers add about 4px before a select's text, so selects get 8px of padding to the
-  // inputs' 12px, and the text in both starts at the same place.
-  it("gives selects less side padding than text inputs, and is otherwise the same", () => {
+  // Selects draw their own chevron (appearance: none), so the browser adds no padding before
+  // their text: the same 12px on the left as the inputs lines the text up, and the right
+  // side leaves room for the chevron.
+  it("gives selects the inputs' left padding and room for the chevron, and is otherwise the same", () => {
     expect(classes(inputClass)).toContain("px-3");
-    expect(classes(selectClass)).toContain("px-2");
+    expect(classes(selectClass)).toEqual(expect.arrayContaining(["pl-3", "pr-9", "select-chevron"]));
     expect(classes(selectClass)).not.toContain("px-3");
-    const rest = (c: string) => classes(c).filter((x) => x !== "px-2" && x !== "px-3").sort();
+    expect(classes(selectClass)).not.toContain("px-2");
+    const own = ["px-3", "pl-3", "pr-9", "select-chevron"];
+    const rest = (c: string) => classes(c).filter((x) => !own.includes(x)).sort();
     expect(rest(selectClass)).toEqual(rest(inputClass));
   });
 
@@ -49,8 +52,8 @@ describe("form control padding", () => {
     const selects = Array.from(container.querySelectorAll("select"));
     expect(selects.length).toBeGreaterThan(0);
     for (const select of selects) {
-      expect(classes(select.className)).toContain("px-2");
-      expect(classes(select.className)).not.toContain("px-3");
+      expect(classes(select.className)).toEqual(expect.arrayContaining(["pl-3", "select-chevron"]));
+      expect(classes(select.className)).not.toContain("px-2");
     }
   });
 });

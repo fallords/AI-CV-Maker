@@ -395,18 +395,41 @@ describe("DesignPanel section manager", () => {
     expect(screen.getByRole("button", { name: "Reset to template order" })).toHaveAttribute("aria-disabled", "true");
   });
 
-  it("notes empty sections and names untitled custom sections", () => {
+  it("names empty sections in one line, without controls, and names untitled custom sections", () => {
     const cv = createEmptyCV();
+    cv.summary = "Analyst.";
     const withCustom = cvReducer(cv, { type: "addCustomSection", id: "blank", title: "" });
     renderCV(withCustom);
-    expect(within(row("Professional summary")).getByText(/Nothing filled in yet/)).toBeInTheDocument();
-    expect(within(row("Untitled section")).getByText(/Nothing filled in yet/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Show Untitled section" })).toBeInTheDocument();
+    // Only the section with content gets a row (and a Show toggle).
+    expect(rowNames()).toEqual(["Professional summary"]);
+    expect(screen.queryByRole("button", { name: "Show Work experience" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Show Untitled section" })).toBeNull();
+    const line = screen.getByTestId("sections-empty");
+    expect(line).toHaveTextContent(/^Not on the CV yet, as nothing is filled in: Work experience, .*Untitled section\.$/);
+    expect(line).not.toHaveTextContent("Professional summary");
   });
 
-  it("follows section changes made elsewhere (custom section added, renamed, removed)", () => {
+  it("moves a section past empty ones in a single step", async () => {
+    const cv = createEmptyCV("en");
+    cv.summary = "Analyst.";
+    cv.technicalSkills = [{ id: "s1", name: "SQL", level: "" }];
+    const { state, user } = renderCV(cv);
+    expect(rowNames()).toEqual(["Professional summary", "Skills"]);
+    await user.click(screen.getByRole("button", { name: "Move Skills up" }));
+    expect(rowNames()).toEqual(["Skills", "Professional summary"]);
+    expect(allSectionsInOrder(state.cv).indexOf("skills")).toBeLessThan(allSectionsInOrder(state.cv).indexOf("summary"));
+    expect(announcer()).toHaveTextContent("Skills moved to position 1 of 2.");
+    expect(screen.getByRole("button", { name: "Move Skills down" })).toHaveFocus();
+  });
+
+  it("follows section changes made elsewhere (custom section added, filled, renamed, removed)", () => {
     const { state } = renderCV(richSampleCV());
     act(() => state.dispatch({ type: "addCustomSection", id: "pubs", title: "Publications" }));
+    // Nothing in it yet: named under the list, not given a row.
+    expect(rowNames()).not.toContain("Publications");
+    expect(screen.getByTestId("sections-empty")).toHaveTextContent("Publications");
+    act(() => state.dispatch({ type: "addCustomItem", sectionId: "pubs", id: "p1" }));
+    act(() => state.dispatch({ type: "updateCustomItem", sectionId: "pubs", id: "p1", patch: { title: "Paper" } }));
     expect(rowNames().at(-1)).toBe("Publications");
     act(() => state.dispatch({ type: "renameCustomSection", id: "pubs", title: "Papers" }));
     expect(rowNames().at(-1)).toBe("Papers");

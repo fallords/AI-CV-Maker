@@ -68,4 +68,4 @@ Notes for Claude about this project and its owner. Read them at the start of eve
   - Stop servers with `fuser -k <port>/tcp`, never `pkill -f`.
 - **Open items:**
   - Next.js was upgraded to 16.4.6 (pinned) to fix the 16.4.0 security advisories; `npm audit` reported 0 vulnerabilities after the upgrade. Check `npm audit --omit=dev` again before releases.
-  - A separate design review and code review of the folder redesign (PR #3) were not run before it was merged.
+  - A design review (frontend-design skill) and a code review were run after the folder redesign, accordion editor, job-ad comparison and example lines; their findings were fixed. The English CTA "Create Your Free CV" is kept verbatim on purpose (from the original brief).

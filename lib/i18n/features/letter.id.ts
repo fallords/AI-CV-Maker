@@ -3,6 +3,7 @@ import type en from "./letter.en";
 /** Indonesian strings for the cover letter editor and preview (same shape as `letter.en.ts`). Wired into lib/i18n/id.ts as `t.letter`. */
 const letter: typeof en = {
   previewLabel: "Pratinjau surat lamaran",
+  progress: "{done} dari {total} bagian sudah diisi",
   sender: {
     title: "Data pengirim",
     intro: "Ditampilkan di bagian atas surat.",

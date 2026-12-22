@@ -69,7 +69,7 @@ const design: typeof en = {
     show: "Tampilkan",
     showLabel: "Tampilkan {name}",
     hiddenNote: "Disembunyikan dari CV",
-    emptyNote: "Belum diisi, jadi belum muncul di CV",
+    notYet: "Belum tampil di CV karena belum diisi: {names}.",
     untitled: "Bagian tanpa judul",
     reset: "Kembalikan urutan template",
     moved: "{name} dipindahkan ke urutan {position} dari {total}.",

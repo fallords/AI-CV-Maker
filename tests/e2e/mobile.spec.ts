@@ -73,12 +73,47 @@ test("the phone toolbar is compact and still shows whether work is saved", async
   const downloadBox = (await download.boundingBox())!;
   expect(Math.abs(moreBox.y - downloadBox.y), "More and Download PDF on one row").toBeLessThan(4);
 
-  // The save status is visible on a phone.
+  // The "Opened … from this browser" note isn't shown on phones: the switcher names the document.
+  await expect(page.getByText("Opened “Alex Example” from this browser.")).toBeHidden();
+
+  // Template and language wait behind "Document settings", so the form starts high on the screen.
+  const settings = page.getByRole("button", { name: "Document settings" });
+  await expect(settings).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByLabel("Template")).toBeHidden();
+  const field = (await fullNameField(page).boundingBox())!;
+  expect(field.y, "first form field").toBeLessThan(560);
+  await settings.click();
+  await expect(settings).toHaveAttribute("aria-expanded", "true");
+  await page.getByLabel("Template").selectOption("graduate");
+  await expect(page.getByLabel("CV language")).toBeVisible();
+  await page.getByRole("tab", { name: "Preview" }).click();
+  await expect(page.getByRole("document", { name: "CV preview" }).locator(".cv-doc")).toHaveClass(/tpl-graduate/);
+  await page.getByRole("tab", { name: "Edit" }).click();
+  await settings.click();
+  await expect(page.getByLabel("Template")).toBeHidden();
+
+  // Edit/Preview is a two-way switch on the toolbar's paper: the selected option is filled with ink.
+  const edit = page.getByRole("tab", { name: "Edit" });
+  await expect(edit).toHaveCSS("background-color", "rgb(30, 34, 41)");
+  await expect(page.getByRole("tab", { name: "Preview" })).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await edit.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Preview" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: "Preview" })).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(edit).toHaveAttribute("aria-selected", "true");
+
+  // The save status is visible on a phone, in a short form on the same line as the buttons.
   await fullNameField(page).fill("Alex Phone");
   const status = page.getByTestId("save-status");
   await expect(status).toBeVisible();
   await expect(status).toHaveText(/Saved on this device/);
+  await expect(status.getByText("Saved", { exact: true })).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "Saved on this device" })).toHaveCount(1);
+  const statusBox = (await status.boundingBox())!;
+  const downloadNow = (await download.boundingBox())!;
+  expect(statusBox.y + statusBox.height, "status on the buttons' line").toBeGreaterThan(downloadNow.y);
+  expect(statusBox.y, "status on the buttons' line").toBeLessThan(downloadNow.y + downloadNow.height);
 
   await more.click();
   const menu = page.getByRole("group", { name: "Document actions" });

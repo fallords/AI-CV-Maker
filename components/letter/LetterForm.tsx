@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type Dispatch, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type Dispatch, type RefObject } from "react";
 import { CV_LABELS } from "@/lib/cv-format";
 import { LANGUAGES, type CVData, type Language } from "@/lib/cv-schema";
 import { isValidEmail, isValidUrl } from "@/lib/cv-validation";
@@ -19,6 +19,7 @@ import {
   type LetterRecipient,
   type LetterSender,
 } from "@/lib/letter-schema";
+import { FormPanel, FormProgress, revealPanel } from "../cv-form/FormPanel";
 import { ConfirmDialog } from "../ui/Dialog";
 import { TextAreaField, TextField } from "../ui/Field";
 import { btn, inputClass, selectClass } from "../ui/styles";
@@ -80,27 +81,25 @@ function focusControlIn(ref: RefObject<HTMLElement | null>) {
   ref.current?.querySelector<HTMLElement>("input, textarea")?.focus();
 }
 
-/** One form section: a group headed by an H2 and set apart by space, like the CV form. */
-function LetterSection({
-  id,
-  title,
-  intro,
-  children,
-}: {
-  id: string;
-  title: string;
-  intro?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32 pb-8 not-first:pt-4">
-      <h2 id={`${id}-title`} className="mb-5 font-display text-[21px] leading-tight font-semibold text-fg">
-        {title}
-      </h2>
-      {intro && <p className="-mt-3 mb-5 max-w-[65ch] text-sm text-fg-muted">{intro}</p>}
-      {children}
-    </section>
-  );
+type LetterPart = keyof typeof LETTER_SECTION_IDS;
+const LETTER_PARTS = Object.keys(LETTER_SECTION_IDS) as LetterPart[];
+
+/** Whether each part of the letter has what it needs (the tick in its header, and the progress line). */
+export function letterPartsFilled(letter: LetterData): Record<LetterPart, boolean> {
+  const s = letter.sender;
+  const r = letter.recipient;
+  return {
+    sender: s.fullName.trim() !== "" && (s.email.trim() !== "" || s.phone.trim() !== ""),
+    recipient: r.company.trim() !== "" || r.name.trim() !== "",
+    date: letter.date.trim() !== "" && letter.subject.trim() !== "",
+    content: letter.body.trim() !== "",
+  };
+}
+
+/** The part a letter opens on: the first one that still needs filling in, else the letter itself. */
+function defaultOpenPart(letter: LetterData): LetterPart {
+  const filled = letterPartsFilled(letter);
+  return LETTER_PARTS.find((part) => !filled[part]) ?? "content";
 }
 
 type Copied = { name: string; sender: LetterSender };
@@ -325,6 +324,35 @@ export function LetterForm(props: LetterFormProps) {
   const greetingRef = useRef<HTMLDivElement>(null);
   const signatureRef = useRef<HTMLDivElement>(null);
 
+  // An accordion like the CV form: one part open at a time.
+  const [openPart, setOpenPart] = useState<LetterPart | null>(() => defaultOpenPart(letter));
+  // The part the person opened themselves, whose body fades in (the first one doesn't).
+  const [enterPart, setEnterPart] = useState<LetterPart | null>(null);
+  const scrollRequest = useRef<string | null>(null);
+  useEffect(() => {
+    const domId = scrollRequest.current;
+    if (!domId) return;
+    scrollRequest.current = null;
+    revealPanel(domId);
+  }, [openPart]);
+  const filled = letterPartsFilled(letter);
+  const done = LETTER_PARTS.filter((part) => filled[part]).length;
+  const panel = (part: LetterPart) => ({
+    id: LETTER_SECTION_IDS[part],
+    filled: filled[part],
+    open: openPart === part,
+    enter: enterPart === part,
+    onToggle: () => {
+      if (openPart === part) {
+        setOpenPart(null);
+        return;
+      }
+      setOpenPart(part);
+      setEnterPart(part);
+      scrollRequest.current = LETTER_SECTION_IDS[part];
+    },
+  });
+
   const setSender = (patch: Partial<LetterSender>) => dispatch({ type: "setSender", patch });
   const setRecipient = (patch: Partial<LetterRecipient>) => dispatch({ type: "setRecipient", patch });
   const setField = (field: LetterField, value: string) => dispatch({ type: "setField", field, value });
@@ -338,7 +366,8 @@ export function LetterForm(props: LetterFormProps) {
 
   return (
     <div>
-      <LetterSection id={LETTER_SECTION_IDS.sender} title={l.sender.title} intro={l.sender.intro}>
+      <FormProgress text={fmt(l.progress, { done, total: LETTER_PARTS.length })} done={done} total={LETTER_PARTS.length} />
+      <FormPanel {...panel("sender")} title={l.sender.title} intro={l.sender.intro}>
         {cvOptions.length > 0 && <FillFromCV {...props} />}
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
@@ -405,9 +434,9 @@ export function LetterForm(props: LetterFormProps) {
             error={urlError(s.website)}
           />
         </div>
-      </LetterSection>
+      </FormPanel>
 
-      <LetterSection id={LETTER_SECTION_IDS.recipient} title={l.recipient.title} intro={l.recipient.intro}>
+      <FormPanel {...panel("recipient")} title={l.recipient.title} intro={l.recipient.intro}>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
             label={l.recipient.name}
@@ -439,9 +468,9 @@ export function LetterForm(props: LetterFormProps) {
             onChange={(v) => setRecipient({ address: v })}
           />
         </div>
-      </LetterSection>
+      </FormPanel>
 
-      <LetterSection id={LETTER_SECTION_IDS.date} title={l.dateSubject.title}>
+      <FormPanel {...panel("date")} title={l.dateSubject.title}>
         <div className="grid gap-4 sm:grid-cols-2">
           <DateField letter={letter} onChange={(v) => setField("date", v)} />
           <TextField
@@ -454,9 +483,9 @@ export function LetterForm(props: LetterFormProps) {
             autoComplete="off"
           />
         </div>
-      </LetterSection>
+      </FormPanel>
 
-      <LetterSection id={LETTER_SECTION_IDS.content} title={l.content.title}>
+      <FormPanel {...panel("content")} title={l.content.title}>
         <div className="mb-6 max-w-[65ch]">
           <h3 className="text-sm font-medium text-fg">{l.content.tipsTitle}</h3>
           <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-fg-body marker:text-fg-subtle">
@@ -530,7 +559,7 @@ export function LetterForm(props: LetterFormProps) {
             )}
           </div>
         </div>
-      </LetterSection>
+      </FormPanel>
     </div>
   );
 }

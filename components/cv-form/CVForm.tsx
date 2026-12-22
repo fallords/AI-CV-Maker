@@ -20,8 +20,8 @@ import {
 } from "@/lib/cv-sections";
 import { fmt, useI18n } from "@/lib/i18n";
 import { ConfirmDialog } from "../ui/Dialog";
-import { Check, Chevron, Plus, Trash } from "../ui/Icons";
-import { prefersReducedMotion, useFlipList } from "../ui/motion";
+import { Plus, Trash } from "../ui/Icons";
+import { prefersReducedMotion } from "../ui/motion";
 import { btn } from "../ui/styles";
 import { AddCustomSectionDialog, CustomSectionEditor } from "./CustomSections";
 import {
@@ -38,30 +38,11 @@ import {
   ProjectsSection,
   SkillsSection,
 } from "./ListSections";
+import { FormPanel, FormProgress, revealPanel } from "./FormPanel";
 import { PersonalSection } from "./PersonalSection";
 import { builtinSectionTitle } from "./section-titles";
 import { SummarySection } from "./SummarySection";
 import type { SectionProps } from "./types";
-
-/** Crossed-out eye: marks sections that are hidden from the CV (decorative, paired with text). */
-function EyeOff() {
-  return (
-    <svg
-      width={14}
-      height={14}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
-    </svg>
-  );
-}
 
 /** Key of a panel in the editor: the personal details, or a CV section. */
 type PanelKey = SectionKey | "personal";
@@ -71,108 +52,6 @@ function defaultOpenPanel(cv: Parameters<typeof allSectionsInOrder>[0]): PanelKe
   if (!isPersonalFilled(cv)) return "personal";
   const next = allSectionsInOrder(cv).find((key) => isCoreSection(key) && !isSectionFilled(cv, key));
   return next ?? "personal";
-}
-
-/**
- * One section of the CV as a collapsible panel on the editor's sheet of paper. The
- * header is a button that opens and closes the body; it carries the section's title,
- * a tick once the section has content and an eye when it is hidden from the CV.
- * Controls that act on the section itself (`actions`) sit beside the button, not in it.
- * A closed panel keeps its fields in the page (`hidden`), so what is typed is never lost.
- */
-function FormPanel({
-  id,
-  title,
-  untitled = false,
-  filled,
-  hiddenFromCV = false,
-  open,
-  enter,
-  onToggle,
-  actions,
-  flipKey,
-  children,
-}: {
-  id: string;
-  title: string;
-  /** The title is a placeholder ("Untitled section"), shown muted. */
-  untitled?: boolean;
-  filled: boolean;
-  hiddenFromCV?: boolean;
-  open: boolean;
-  /** Fade the body in: it was opened by the person just now (never on page load). */
-  enter: boolean;
-  onToggle: () => void;
-  actions?: ReactNode;
-  flipKey: string;
-  children: ReactNode;
-}) {
-  const { t } = useI18n();
-  const panelId = `${id}-panel`;
-  return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="scroll-mt-32 border-b border-line last:border-b-0"
-      data-flip-key={flipKey}
-      data-open={open ? "" : undefined}
-    >
-      <div className="flex items-center gap-2">
-        <h2 className="min-w-0 flex-1">
-          <button
-            type="button"
-            id={`${id}-toggle`}
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={onToggle}
-            className="group -ml-2 flex min-h-14 w-[calc(100%+0.5rem)] items-center gap-3 rounded-[4px] py-3 pr-1 pl-2 text-left hover:bg-overlay motion-safe:transition-colors motion-safe:duration-150"
-          >
-            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1">
-              <span
-                id={`${id}-title`}
-                className={`min-w-0 font-display text-[19px] leading-tight font-semibold break-words ${
-                  untitled ? "text-fg-muted" : "text-fg"
-                }`}
-              >
-                {title}
-              </span>
-              {filled && (
-                <span className="inline-flex items-center text-fg" data-testid="section-filled" title={t.sections.filled}>
-                  <Check width={16} height={16} strokeWidth={2.5} />
-                  <span className="sr-only">, {t.sections.filled}</span>
-                </span>
-              )}
-              {hiddenFromCV && (
-                <span className="inline-flex items-center text-fg-muted" title={t.sections.hiddenNav}>
-                  <EyeOff />
-                  <span className="sr-only">, {t.sections.hiddenNav}</span>
-                </span>
-              )}
-            </span>
-            <Chevron
-              className={`shrink-0 text-fg-muted motion-safe:transition-transform motion-safe:duration-150 group-hover:text-fg ${
-                open ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-        </h2>
-        {actions}
-      </div>
-      <div id={panelId} hidden={!open} className={`pt-2 pb-8 ${open && enter ? "motion-enter" : ""}`}>
-        {hiddenFromCV && (
-          <p className="mb-5 flex max-w-[65ch] gap-2 text-sm text-fg-muted" data-testid="section-hidden-note">
-            <span className="mt-[3px] shrink-0">
-              <EyeOff />
-            </span>
-            <span>
-              <span className="font-medium text-fg">{t.sections.hiddenNote}</span> {t.sections.hiddenHelp}
-            </span>
-          </p>
-        )}
-        {children}
-      </div>
-    </section>
-  );
 }
 
 function BuiltinEditor({ sectionKey, ...props }: SectionProps & { sectionKey: BuiltinSectionKey }) {
@@ -249,7 +128,6 @@ export function CVForm({ ref, ...props }: SectionProps & { ref?: Ref<CVFormHandl
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const [customDialog, setCustomDialog] = useState(false);
   const customButtonRef = useRef<HTMLButtonElement>(null);
-  const sectionsRef = useRef<HTMLDivElement>(null);
   // Element to focus once the CV change that creates or removes it has rendered.
   const focusRequest = useRef<(() => HTMLElement | null | undefined) | null>(null);
   // Panel whose header should come into view once it has opened.
@@ -277,13 +155,7 @@ export function CVForm({ ref, ...props }: SectionProps & { ref?: Ref<CVFormHandl
     const domId = scrollRequest.current;
     if (!domId) return;
     scrollRequest.current = null;
-    const el = document.getElementById(domId);
-    if (!el) return;
-    // Only scroll when the header ended up off screen or low down (a panel above it closed).
-    const top = el.getBoundingClientRect().top;
-    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-    if (top >= margin && top <= window.innerHeight * 0.4) return;
-    el.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    revealPanel(domId);
   }, [openKey]);
 
   const toggle = (key: PanelKey, domId: string) => {
@@ -386,24 +258,10 @@ export function CVForm({ ref, ...props }: SectionProps & { ref?: Ref<CVFormHandl
   const deleting = pendingDelete === null ? undefined : findCustomSection(cv, customSectionKey(pendingDelete));
   const deletingTitle = deleting?.title.trim() ?? "";
 
-  // Sections slide to their new place when their order changes (moved in the Design tab).
-  useFlipList(
-    sectionsRef,
-    entries.map((e) => e.key),
-  );
-
   return (
     <div>
-      <div className="pb-4" data-testid="form-progress">
-        <p className="text-sm font-medium text-fg">{fmt(s.progress, { done: coreDone, total: coreTotal })}</p>
-        <div className="mt-2 h-1 overflow-hidden rounded-[2px] bg-line" aria-hidden="true">
-          <div
-            className="h-full bg-fg motion-safe:transition-[width] motion-safe:duration-300"
-            style={{ width: `${(coreDone / coreTotal) * 100}%` }}
-          />
-        </div>
-      </div>
-      <div ref={sectionsRef}>
+      <FormProgress text={fmt(s.progress, { done: coreDone, total: coreTotal })} done={coreDone} total={coreTotal} />
+      <div>
         {entries.map((e) => (
           <FormPanel
             key={e.key}
@@ -416,7 +274,6 @@ export function CVForm({ ref, ...props }: SectionProps & { ref?: Ref<CVFormHandl
             enter={enterKey === e.key}
             onToggle={() => toggle(e.key, e.domId)}
             actions={e.actions}
-            flipKey={e.key}
           >
             {e.node}
           </FormPanel>
@@ -475,6 +332,7 @@ export function CVForm({ ref, ...props }: SectionProps & { ref?: Ref<CVFormHandl
         onConfirm={() => {
           if (deleting) {
             dispatch({ type: "removeCustomSection", id: deleting.id });
+            if (openKey === customSectionKey(deleting.id)) setOpenKey(null);
             focusRequest.current = () => customButtonRef.current;
           }
           setPendingDelete(null);

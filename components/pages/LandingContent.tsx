@@ -31,6 +31,12 @@ const LAY: Record<(typeof TEMPLATE_IDS)[number], string> = {
   "modern-professional": "sm:rotate-[1deg] lg:mt-6",
   graduate: "sm:-rotate-[0.6deg]",
 };
+/** The captions share one line across the row: the gap above each one makes up for its sheet's drop. */
+const CAPTION: Record<(typeof TEMPLATE_IDS)[number], string> = {
+  "ats-minimal": "mt-5 lg:mt-11",
+  "modern-professional": "mt-5",
+  graduate: "mt-5 lg:mt-11",
+};
 const panelText = "text-base leading-[1.55] text-pretty text-fg-body";
 
 /**
@@ -200,7 +206,7 @@ export function LandingContent() {
                     </div>
                   </div>
                 </div>
-                <p className="mt-5 text-base leading-[1.5] text-pretty">
+                <p className={`${CAPTION[id]} text-base leading-[1.5] text-pretty`}>
                   {t.templates[id].description}
                 </p>
               </li>

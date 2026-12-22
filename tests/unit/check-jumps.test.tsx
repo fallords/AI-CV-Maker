@@ -11,7 +11,8 @@ function flawedCV(): CVData {
   const cv = richSampleCV();
   cv.personal = { ...cv.personal, fullName: "", phone: "", city: "", title: "", linkedin: "not a url", website: "nope" };
   cv.personal.email = "alex@";
-  cv.summary = "Too short.";
+  // Too short, with a template blank left in (the summary's blank points at the summary field, not "description").
+  cv.summary = "Too short, [your field].";
   cv.experience[0] = { ...cv.experience[0], description: "" };
   cv.experience[1] = { ...cv.experience[1], startDate: "", endDate: "", current: false };
   cv.experience[2] = {
@@ -19,7 +20,7 @@ function flawedCV(): CVData {
     startDate: "2020-05",
     endDate: "2019-01",
     current: false,
-    description: "I did many things\nMy job was to help",
+    description: "I did many things\nMy job was to help\nCut costs by [number]%",
   };
   cv.organizations[0] = { ...cv.organizations[0], startDate: "2021-01", endDate: "", current: false };
   cv.projects[0] = { ...cv.projects[0], url: "not a url" };
@@ -48,6 +49,7 @@ describe("check findings point at fields that exist in the form", () => {
       "noDates",
       "dateOrder",
       "firstPerson",
+      "unfilledBlank",
       "noEndDate",
       "invalidProjectUrl",
       "invalidReferenceEmail",
@@ -56,6 +58,9 @@ describe("check findings point at fields that exist in the form", () => {
       expect(rules, rule).toContain(rule);
       expect(CHECK_FIELDS[rule], rule).toBeTruthy();
     }
+    // A blank in the summary points at the summary field; one in an entry at its description.
+    const blanks = withField.filter((item) => item.rule === "unfilledBlank");
+    expect(blanks.map((item) => item.field).sort()).toEqual(["description", "summary"]);
 
     render(
       <I18nProvider initialLang="en">

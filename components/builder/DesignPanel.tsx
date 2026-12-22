@@ -422,17 +422,24 @@ function SectionManager({
     target?.focus();
   });
 
+  // Only sections with content can be on the CV, so only they get a row (to move, show or
+  // hide); the empty ones are named in one line below the list.
+  const listed = order.filter((key) => isSectionFilled(cv, key));
+  const empty = order.filter((key) => !isSectionFilled(cv, key));
+
   // Rows slide to their new place after a move.
-  useFlipList(listRef, order);
+  useFlipList(listRef, listed);
 
   const nameOf = (key: SectionKey) => sectionDisplayName(cv, key, t, s.untitled);
 
+  /** Moves a row past its listed neighbour (and past any empty sections between them). */
   const move = (key: SectionKey, index: number, direction: -1 | 1) => {
     const to = index + direction;
-    if (to < 0 || to >= order.length) return;
+    if (to < 0 || to >= listed.length) return;
+    const steps = Math.abs(order.indexOf(listed[to]) - order.indexOf(key));
     pendingFocus.current = { key, direction };
-    dispatch({ type: "moveSection", key, direction });
-    announce(fmt(s.moved, { name: nameOf(key), position: to + 1, total: order.length }));
+    for (let i = 0; i < steps; i++) dispatch({ type: "moveSection", key, direction });
+    announce(fmt(s.moved, { name: nameOf(key), position: to + 1, total: listed.length }));
   };
 
   const resetOrder = () => {
@@ -449,14 +456,14 @@ function SectionManager({
       <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-fg-muted">{s.intro}</p>
       <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-fg-muted">{s.personalNote}</p>
 
-      <ol ref={listRef} aria-label={s.listLabel} className="mt-4 divide-y divide-line">
-        {order.map((key, index) => {
+      <ol ref={listRef} aria-label={s.listLabel} className="mt-4 space-y-1">
+        {listed.map((key, index) => {
           const name = nameOf(key);
           const hidden = isSectionHidden(cv, key);
-          const note = hidden ? s.hiddenNote : isSectionFilled(cv, key) ? "" : s.emptyNote;
+          const note = hidden ? s.hiddenNote : "";
           const untitled = !isBuiltinSection(key) && name === s.untitled;
           return (
-            <li key={key} className="flex items-center gap-2 bg-surface py-1.5" data-section={key} data-flip-key={key}>
+            <li key={key} className="flex items-center gap-2 bg-surface py-1" data-section={key} data-flip-key={key}>
               <div className="min-w-0 flex-1 py-1">
                 <p
                   className={`text-sm font-medium break-words ${hidden || untitled ? "text-fg-muted" : "text-fg"}`}
@@ -482,7 +489,7 @@ function SectionManager({
                   ref={(el) => setMoveButton(key, "down", el)}
                   className={btn.icon}
                   aria-label={fmt(s.moveDown, { name })}
-                  disabled={index === order.length - 1}
+                  disabled={index === listed.length - 1}
                   onClick={() => move(key, index, 1)}
                 >
                   <ArrowDown />
@@ -509,6 +516,11 @@ function SectionManager({
           );
         })}
       </ol>
+      {empty.length > 0 && (
+        <p className="mt-3 max-w-[65ch] text-sm text-fg-muted" data-testid="sections-empty">
+          {fmt(s.notYet, { names: empty.map(nameOf).join(", ") })}
+        </p>
+      )}
 
       <div className="mt-4">
         <button

@@ -253,7 +253,7 @@ describe("HeroFolder without motion", () => {
     expect(within(group).getAllByRole("radio").map((r) => r.closest("label")?.textContent)).toEqual([
       "Template colour",
       "Ink",
-      "Prussian blue",
+      "Plum",
       "Forest green",
       "Burgundy",
     ]);
