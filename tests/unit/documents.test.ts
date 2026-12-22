@@ -528,6 +528,11 @@ describe("document helpers", () => {
     expect(defaultDocName({ kind: "letter", data: createEmptyLetter("id") }, "id")).toBe("Surat lamaran");
     expect(defaultDocName(letterDoc(), "en")).toBe("Cover letter – Example Analytics Ltd.");
     expect(defaultDocName(letterDoc(), "id")).toBe("Surat lamaran – Example Analytics Ltd.");
+    // Without a company, the sender's name tells letters apart.
+    const fromSender = createEmptyLetter("en");
+    fromSender.sender.fullName = "Jane Doe";
+    expect(defaultDocName({ kind: "letter", data: fromSender }, "en")).toBe("Cover letter – Jane Doe");
+    expect(defaultDocName({ kind: "letter", data: fromSender }, "id")).toBe("Surat lamaran – Jane Doe");
   });
 
   it("builds file names", () => {

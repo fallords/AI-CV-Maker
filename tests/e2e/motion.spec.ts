@@ -147,7 +147,7 @@ test.describe("landing page folder demo", () => {
     for (const [name, hex] of [
       ["Burgundy", "#7a1f2b"],
       ["Ink", "#1f3a5f"],
-      ["Prussian blue", "#21507a"],
+      ["Plum", "#4b2e5a"],
       ["Forest green", "#1b4332"],
     ]) {
       await pick(colours.getByRole("radio", { name }));

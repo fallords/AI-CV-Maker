@@ -236,18 +236,21 @@ export function DocumentsDialog({
           >
             <Plus width={16} height={16} /> {d.newLetter}
           </button>
+        </div>
+        {/* Importing has its own line, with its note right under the button it describes. */}
+        <div className="mt-3">
           <button
             type="button"
-            className={btn.ghost}
+            className={btn.secondary}
             aria-describedby={`${ids}-import-hint`}
             onClick={() => fileRef.current?.click()}
           >
             {d.importFile}
           </button>
+          <p id={`${ids}-import-hint`} className="mt-1.5 max-w-[60ch] text-sm text-fg-muted">
+            {d.importHint}
+          </p>
         </div>
-        <p id={`${ids}-import-hint`} className="mt-2 text-sm text-fg-muted">
-          {d.importHint}
-        </p>
         <input
           ref={fileRef}
           type="file"

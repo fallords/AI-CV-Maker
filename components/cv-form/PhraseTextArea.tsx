@@ -84,7 +84,7 @@ export function PhraseTextArea({
           <Plus width={16} height={16} /> {p.trigger[group]}
         </>
       }
-      triggerClassName="-mr-2 inline-flex min-h-10 items-center gap-1.5 rounded-[4px] px-2 text-sm font-medium text-fg transition-colors duration-150 hover:bg-overlay"
+      triggerClassName="-mr-2 -ml-2 inline-flex sm:ml-0 min-h-10 items-center gap-1.5 rounded-[4px] px-2 text-sm font-medium text-fg transition-colors duration-150 hover:bg-overlay"
       panelLabel={p.panel[group]}
       panelWidth="w-[min(26rem,calc(100vw-2rem))]"
     >

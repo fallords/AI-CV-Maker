@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BuilderApp, docReducer } from "@/components/builder/BuilderApp";
-import { copyName, followingName } from "@/components/builder/doc-names";
+import { copyName, followingName, namesKind } from "@/components/builder/doc-names";
 import { createEmptyCV, type CVData } from "@/lib/cv-schema";
 import { serializeDocument } from "@/lib/cv-validation";
 import {
@@ -777,7 +777,7 @@ describe("builder: toolbar and dialog focus", () => {
       .getAllByRole("button")
       .map((el) => el.textContent);
     expect(labels.slice(0, 2)).toEqual(["New CV", "New cover letter…"]);
-    expect(labels).toContain("All documents…");
+    expect(labels).toContain("Your documents…");
     // "Save" is in the menu too (CSS shows it on phones only, where the toolbar button is hidden).
     expect(labels).toContain("Save");
     await user.click(within(more).getByRole("button", { name: "New cover letter…" }));
@@ -794,7 +794,7 @@ describe("builder: toolbar and dialog focus", () => {
     expect(listDocs()).toHaveLength(3);
 
     more = await openMore(user);
-    await user.click(within(more).getByRole("button", { name: "All documents…" }));
+    await user.click(within(more).getByRole("button", { name: "Your documents…" }));
     expect(screen.getByRole("dialog", { name: "Your documents" })).toBeInTheDocument();
   });
 
@@ -916,6 +916,36 @@ describe("builder: editor tabs and checks", () => {
     expect(tab(/^Content$/)).toHaveAttribute("aria-selected", "true");
     expect(contentPanel).toBeVisible();
     expect(contentPanel).toContainElement(fullName());
+  });
+
+  it("keeps a pasted job ad while the Check tab is closed, in memory only, until another document opens", async () => {
+    seedCV();
+    const user = userEvent.setup();
+    renderBuilder();
+    await screen.findByDisplayValue("Alex Example");
+    const tablist = screen.getByRole("tablist", { name: "Editor" });
+    const tab = (name: RegExp) => within(tablist).getByRole("tab", { name });
+    const ad = "We need SQL and Kubernetes.";
+
+    await user.click(tab(/^Check/));
+    fireEvent.change(screen.getByRole("textbox", { name: "Paste a job ad" }), { target: { value: ad } });
+    await user.click(tab(/^Content$/));
+    expect(screen.queryByTestId("job-match")).toBeNull();
+    await user.click(tab(/^Check/));
+    expect(screen.getByRole("textbox", { name: "Paste a job ad" })).toHaveValue(ad);
+    // The comparison shows at once, without waiting for typing to pause.
+    expect(screen.getByTestId("job-match-summary")).not.toBeEmptyDOMElement();
+    // Never stored.
+    for (let i = 0; i < localStorage.length; i++) {
+      expect(localStorage.getItem(localStorage.key(i)!) ?? "").not.toContain("Kubernetes");
+    }
+
+    // Another document starts without it.
+    const dialog = await openDocuments(user);
+    await user.click(within(dialog).getByRole("button", { name: "New CV" }));
+    fireEvent.change(fullName(), { target: { value: "Second Person" } });
+    await user.click(tab(/^Check/));
+    expect(screen.getByRole("textbox", { name: "Paste a job ad" })).toHaveValue("");
   });
 
   it("keeps design changes in the document", async () => {
@@ -1218,6 +1248,15 @@ describe("builder helpers", () => {
     expect(followingName("Cover letter", { kind: "letter", data: letter }, { kind: "letter", data: withCompany }, "en")).toBe(
       "Cover letter – Acme",
     );
+  });
+
+  it("tells when a name already says what kind of document it is", () => {
+    expect(namesKind("Untitled CV", "CV")).toBe(true);
+    expect(namesKind("CV tanpa judul", "CV")).toBe(true);
+    expect(namesKind("Cover letter", "Cover letter")).toBe(true);
+    expect(namesKind("cover letter – Acme", "Cover letter")).toBe(true);
+    expect(namesKind("Alex Example", "CV")).toBe(false);
+    expect(namesKind("Jo McVey", "CV")).toBe(false);
   });
 
   it("names copies within the name limit", () => {

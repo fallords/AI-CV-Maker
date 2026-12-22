@@ -24,10 +24,13 @@ const fieldBase =
 export const inputClass = `${fieldBase} px-3`;
 
 /**
- * For <select>: browsers add about 4px of their own padding before the selected text,
- * so 8px here lines that text up with the 12px of the inputs above and below it.
+ * For <select>: the app's own chevron (`select-chevron` in app/globals.css) replaces the
+ * browser's arrow. Without the browser's look there is no extra padding before the
+ * selected text, so 12px on the left lines it up with the inputs above and below it, and
+ * 36px on the right keeps the text clear of the chevron.
  */
-export const selectClass = `${fieldBase} px-2`;
+export const selectChevron = "select-chevron pr-9";
+export const selectClass = `${fieldBase} pl-3 ${selectChevron}`;
 
 /** A sheet of working paper lying on the kraft folder. */
 export const card = "rounded-[2px] bg-surface shadow-[0_1px_0_var(--color-kraft-deep),0_2px_6px_-2px_rgb(74_48_25/0.35)]";

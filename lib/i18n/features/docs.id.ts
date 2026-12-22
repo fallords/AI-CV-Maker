@@ -25,7 +25,7 @@ const docs: typeof en = {
     label: "Tindakan dokumen",
     newCv: "CV baru",
     newLetter: "Surat lamaran baru…",
-    allDocs: "Semua dokumen…",
+    allDocs: "Dokumen Anda…",
     rename: "Ganti nama",
     duplicate: "Buat salinan",
     delete: "Hapus",

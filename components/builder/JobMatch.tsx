@@ -45,17 +45,30 @@ function KeywordList({
   );
 }
 
+export interface JobMatchProps {
+  cv: CVData;
+  /**
+   * The pasted ad, when the parent keeps it (the builder does, so it survives leaving the
+   * Check tab). Without it the ad lives in this component's state.
+   */
+  ad?: string;
+  onAdChange?: (ad: string) => void;
+}
+
 /**
  * "Compare with a job ad": the person pastes an ad and sees which of its keywords their
- * CV already uses. The ad lives only in this component's state: it isn't saved and
- * nothing is sent anywhere (lib/job-match.ts is plain string matching).
+ * CV already uses. The ad is only held in memory: it isn't saved and nothing is sent
+ * anywhere (lib/job-match.ts is plain string matching).
  */
-export function JobMatch({ cv }: { cv: CVData }) {
+export function JobMatch({ cv, ad: givenAd, onAdChange }: JobMatchProps) {
   const { t } = useI18n();
   const j = t.checks.jobMatch;
   const id = useId();
-  const [ad, setAd] = useState("");
-  const [settled, setSettled] = useState("");
+  const [ownAd, setOwnAd] = useState("");
+  const ad = givenAd ?? ownAd;
+  const setAd = onAdChange ?? setOwnAd;
+  // Shown at once when the panel opens again with an ad the parent kept.
+  const [settled, setSettled] = useState(ad);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setSettled(ad), JOB_MATCH_DEBOUNCE_MS);

@@ -131,6 +131,25 @@ describe("extractKeywords", () => {
     expect(extractKeywords(AD)).toEqual(extractKeywords(AD));
   });
 
+  it("keeps a name's capital when every occurrence is capitalised, even at sentence starts", () => {
+    expect(terms("Senior Engineer. Kubernetes. Kubernetes. Terraform; Terraform.")).toEqual([
+      "Kubernetes",
+      "Terraform",
+      "Engineer",
+    ]);
+    // Once, at the start of a sentence, a capital still says nothing.
+    expect(terms("Kubernetes. We use terraform.")).toEqual(["kubernetes", "terraform"]);
+  });
+
+  it("drops generic verbs and adjectives, in English and Indonesian, but keeps the skills", () => {
+    expect(
+      terms("Senior analyst to run reports, present insights, deliver results, support and manage stakeholders using Excel."),
+    ).toEqual(["analyst", "reports", "results", "stakeholders", "Excel"]);
+    expect(
+      terms("Analis junior untuk menjalankan laporan, menyajikan wawasan, mendukung tim dan mengelola anggaran dengan Excel."),
+    ).toEqual(["analis", "laporan", "anggaran", "Excel"]);
+  });
+
   it("returns nothing for empty or filler-only text", () => {
     expect(extractKeywords("")).toEqual([]);
     expect(extractKeywords("We are looking for you!")).toEqual([]);
@@ -201,6 +220,20 @@ describe("matchJobAd", () => {
     expect(matchJobAd(cv, "Tableau").ratio).toBe(1);
     cv.meta.hiddenSections = ["skills"];
     expect(matchJobAd(cv, "Tableau").ratio).toBe(0);
+  });
+
+  it("strips email addresses and stays fast on long runs of @ (no catastrophic backtracking)", () => {
+    expect(tokenize("Apply: jobs@acme.example today").map((t) => t.lower)).toEqual(["apply", "today"]);
+    const run = "a@".repeat(10000);
+    const cv = cvWith((c) => {
+      c.summary = run;
+    });
+    for (const text of [run, "a".repeat(20000), `${"a".repeat(10000)}@${"b".repeat(9999)}`]) {
+      const start = performance.now();
+      tokenize(text);
+      matchJobAd(cv, text);
+      expect(performance.now() - start).toBeLessThan(100);
+    }
   });
 
   it("gives a zero ratio when the ad has no keywords", () => {

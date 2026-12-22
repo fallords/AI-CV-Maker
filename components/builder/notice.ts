@@ -9,4 +9,6 @@ export type NoticeKind = "success" | "error" | "info";
 export interface Notice {
   kind: NoticeKind;
   text: (t: Dictionary) => string;
+  /** False for notices that aren't worth the room on phones (below the sm breakpoint). */
+  phones?: boolean;
 }

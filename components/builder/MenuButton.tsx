@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { prefersReducedMotion } from "../ui/motion";
 
 /** Shared look of the buttons inside a MenuButton panel. Colour lives outside the base so danger items never compete. */
 export const menuItemBase =
@@ -69,7 +70,13 @@ export function MenuButton({
 
   useEffect(() => {
     if (!open) return;
-    items()[0]?.focus();
+    // A panel that opens near the bottom of the screen (an example-line menu low in the
+    // form, on a phone) is scrolled up just enough to show all of it.
+    const panel = panelRef.current;
+    if (panel && panel.getBoundingClientRect().bottom > window.innerHeight) {
+      panel.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }
+    items()[0]?.focus({ preventScroll: true });
     const onPointerDown = (e: Event) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
     };
@@ -142,7 +149,7 @@ export function MenuButton({
           role="group"
           aria-label={panelLabel}
           onKeyDown={onPanelKeyDown}
-          className={`absolute top-full right-0 z-30 mt-1 ${panelWidth} motion-enter rounded-[3px] border border-line-strong bg-raised py-1 shadow-[0_10px_24px_-10px_rgb(30_34_41/0.45)]`}
+          className={`absolute top-full right-0 z-30 mt-1 scroll-mb-3 ${panelWidth} motion-enter rounded-[3px] border border-line-strong bg-raised py-1 shadow-[0_10px_24px_-10px_rgb(30_34_41/0.45)]`}
         >
           {children(run)}
         </div>

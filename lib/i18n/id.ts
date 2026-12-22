@@ -19,7 +19,7 @@ const id: Dictionary = {
     menu: "Navigasi utama",
   },
   landing: {
-    title: "CV Anda tersusun rapi selagi Anda mengetik",
+    title: "CV Anda tersusun saat Anda mengetik",
     subtitle:
       "Isi formulir sederhana, dan lihat isinya menjadi CV Anda di kertas A4, siap dikirim sebagai PDF, file Word, atau teks biasa.",
     ctaPrimary: "Buat CV gratis",
@@ -107,9 +107,13 @@ const id: Dictionary = {
     downloadPdf: "Unduh PDF",
     more: "Lainnya",
     dismiss: "Tutup",
+    settings: "Pengaturan",
+    settingsLabel: "Pengaturan dokumen",
     status: {
       saved: "Tersimpan di perangkat ini",
       unsaved: "Ada perubahan yang belum disimpan…",
+      savedShort: "Tersimpan",
+      unsavedShort: "Menyimpan…",
     },
     messages: {
       saved: "Tersimpan di perangkat ini.",
@@ -272,6 +276,7 @@ const id: Dictionary = {
   },
   help: {
     title: "Cara menggunakan Pembuat CV",
+    contents: "Di halaman ini",
     intro: "Petunjuk menulis CV dan surat lamaran di Pembuat CV, termasuk pengaturan cetak untuk tiap browser.",
     sections: [
       {
@@ -382,7 +387,7 @@ const id: Dictionary = {
       {
         title: "Apa yang dikirim lewat internet",
         body: [
-          "Saat situs ini dimuat, file aplikasinya diambil dari penyedia hosting (misalnya Cloudflare). Seperti penyedia hosting pada umumnya, penyedia ini dapat menyimpan log teknis standar seperti alamat IP dan jenis browser.",
+          "Saat situs ini dimuat, file aplikasinya diambil dari penyedia hosting (misalnya Vercel). Seperti penyedia hosting pada umumnya, penyedia ini dapat menyimpan log teknis standar seperti alamat IP dan jenis browser.",
           "Isi CV dan surat lamaran Anda tidak dikirim ke mana pun. Pemeriksaan CV juga berjalan di browser Anda. File PDF dibuat oleh fungsi cetak di browser Anda sendiri.",
           "File Word, teks biasa, dan JSON dibuat di browser Anda dan langsung diunduh ke perangkat Anda.",
         ],

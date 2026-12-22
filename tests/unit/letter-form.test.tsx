@@ -92,6 +92,13 @@ const section = (id: string) => {
   return el;
 };
 
+/** Opens one part of the accordion (no-op when it is already open). */
+function openPart(id: string) {
+  const toggle = document.getElementById(`${id}-toggle`);
+  if (!toggle) throw new Error(`No toggle for #${id}`);
+  if (toggle.getAttribute("aria-expanded") !== "true") fireEvent.click(toggle);
+}
+
 describe("LetterForm structure", () => {
   it("renders the four sections in order, each labelled by its heading", () => {
     const { container } = renderForm();
@@ -106,6 +113,42 @@ describe("LetterForm structure", () => {
     for (const s of sections) {
       expect(s).toHaveAttribute("aria-labelledby", `${s.id}-title`);
     }
+  });
+
+  it("is an accordion: one part open at a time, a tick on filled parts and a progress line", () => {
+    renderForm();
+    const toggles = Object.values(LETTER_SECTION_IDS).map((id) => document.getElementById(`${id}-toggle`)!);
+    for (const toggle of toggles) {
+      expect(toggle.closest("h2")).not.toBeNull();
+      expect(toggle).toHaveAttribute("aria-controls", `${toggle.id.replace(/-toggle$/, "")}-panel`);
+    }
+    // An empty letter opens on the first part; the others' bodies are hidden.
+    expect(toggles.map((t) => t.getAttribute("aria-expanded"))).toEqual(["true", "false", "false", "false"]);
+    expect(document.getElementById(`${LETTER_SECTION_IDS.recipient}-panel`)).not.toBeVisible();
+    expect(screen.getByTestId("form-progress")).toHaveTextContent("0 of 4 parts filled");
+    expect(screen.queryAllByTestId("section-filled")).toHaveLength(0);
+
+    fireEvent.click(toggles[3]);
+    expect(toggles.map((t) => t.getAttribute("aria-expanded"))).toEqual(["false", "false", "false", "true"]);
+    expect(screen.getByLabelText("Main text")).toBeVisible();
+    // Closed parts keep their fields in the page.
+    expect(screen.getByLabelText("Full name")).not.toBeVisible();
+    fireEvent.click(toggles[3]);
+    expect(toggles.every((t) => t.getAttribute("aria-expanded") === "false")).toBe(true);
+  });
+
+  it("opens on the first part that still needs filling in, or on the letter", () => {
+    const { unmount } = renderForm({ letter: sampleLetter() });
+    expect(document.getElementById(`${LETTER_SECTION_IDS.content}-toggle`)).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("form-progress")).toHaveTextContent("4 of 4 parts filled");
+    expect(screen.getAllByTestId("section-filled")).toHaveLength(4);
+    expect(screen.getByRole("button", { name: /^Your details, filled/ })).toBeInTheDocument();
+    unmount();
+
+    const partly = { ...sampleLetter(), subject: "" };
+    renderForm({ letter: partly, lang: "id" });
+    expect(document.getElementById(`${LETTER_SECTION_IDS.date}-toggle`)).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("form-progress")).toHaveTextContent("3 dari 4 bagian sudah diisi");
   });
 
   it("gives every control an accessible name", () => {
@@ -135,6 +178,7 @@ describe("LetterForm structure", () => {
 
   it("shows short writing tips as a list", () => {
     renderForm();
+    openPart(LETTER_SECTION_IDS.content);
     const content = section(LETTER_SECTION_IDS.content);
     expect(within(content).getByRole("heading", { level: 3, name: "Writing tips" })).toBeInTheDocument();
     const tips = within(content).getAllByRole("listitem");
@@ -150,6 +194,7 @@ describe("LetterForm structure", () => {
       "Tanggal dan perihal",
       "Isi surat",
     ]);
+    openPart(LETTER_SECTION_IDS.content);
     expect(screen.getByRole("heading", { level: 3, name: "Tips menulis" })).toBeInTheDocument();
     expect(screen.getByLabelText("Nama lengkap")).toBeInTheDocument();
     expect(screen.getByLabelText("Salam pembuka")).toHaveValue("Yth. Bapak/Ibu HRD,");
@@ -289,6 +334,7 @@ describe("LetterForm fill in from a CV", SLOW, () => {
     start.sender.email = "old@example.com";
     start.signature = "Old Name";
     const { state, user } = renderForm({ letter: start, cvs });
+    openPart(LETTER_SECTION_IDS.sender);
 
     await user.click(screen.getByRole("button", { name: "Fill in details" }));
     const dialog = screen.getByRole("dialog", { name: "Replace your details?" });
@@ -320,6 +366,7 @@ describe("LetterForm fill in from a CV", SLOW, () => {
     const start = createEmptyLetter("en");
     start.sender = senderFromCV(jane);
     const { user } = renderForm({ letter: start, cvs });
+    openPart(LETTER_SECTION_IDS.sender);
     await user.click(screen.getByRole("button", { name: "Fill in details" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByText("Details copied from “Jane’s CV”.")).toBeInTheDocument();
@@ -374,6 +421,7 @@ describe("LetterForm date and subject", () => {
 
   it("sets today's date and keeps focus on the date field", async () => {
     const { state } = renderForm({ letter: sampleLetter() });
+    openPart(LETTER_SECTION_IDS.date);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Use today’s date" }));
     expect(state.letter.date).toBe(todayIso());
@@ -438,6 +486,7 @@ describe("LetterForm main text", () => {
 describe("LetterForm greeting, closing and signature", SLOW, () => {
   it("offers the letter language's greeting and closing when the defaults are in another language", async () => {
     const { state, user } = renderForm({ letter: withLanguage(createEmptyLetter("en"), "id") });
+    openPart(LETTER_SECTION_IDS.content);
     expect(
       screen.getByText("The greeting or closing is still the English default, but the letter is in Indonesian."),
     ).toBeInTheDocument();
@@ -453,6 +502,7 @@ describe("LetterForm greeting, closing and signature", SLOW, () => {
     const letter = withLanguage(createEmptyLetter("id"), "en");
     letter.greeting = "Dear Ms. Wijaya,";
     const { state, user } = renderForm({ letter });
+    openPart(LETTER_SECTION_IDS.content);
     await user.click(screen.getByRole("button", { name: "Use the English defaults" }));
     expect(state.letter.greeting).toBe("Dear Ms. Wijaya,");
     expect(state.letter.closing).toBe(LETTER_DEFAULTS.en.closing);
@@ -476,6 +526,7 @@ describe("LetterForm greeting, closing and signature", SLOW, () => {
     const letter = createEmptyLetter("en");
     letter.sender.fullName = "Jane Doe";
     const { state, user } = renderForm({ letter });
+    openPart(LETTER_SECTION_IDS.content);
     await user.click(screen.getByRole("button", { name: "Use “Jane Doe”" }));
     expect(state.letter.signature).toBe("Jane Doe");
     expect(screen.queryByRole("button", { name: "Use “Jane Doe”" })).toBeNull();
@@ -484,6 +535,7 @@ describe("LetterForm greeting, closing and signature", SLOW, () => {
 
   it("doesn't offer the name when there is none or it is already used", () => {
     const { state } = renderForm();
+    openPart(LETTER_SECTION_IDS.content);
     expect(screen.queryByRole("button", { name: /^Use “/ })).toBeNull();
     act(() => state.dispatch({ type: "setSender", patch: { fullName: "Jane Doe" } }));
     expect(screen.getByRole("button", { name: "Use “Jane Doe”" })).toBeInTheDocument();
