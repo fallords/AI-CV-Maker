@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { richSampleCV, sampleCV, sampleLetter } from "@/lib/sample-cv";
 import { editorTab, expectNoAxeViolations, fullNameField, openDocuments, seedCV, seedDocs, sectionHeader } from "./helpers";
 
-for (const path of ["/", "/builder/", "/help/", "/privacy/"]) {
+for (const path of ["/", "/builder/", "/help/", "/privacy/", "/terms/"]) {
   test(`no detectable accessibility violations on ${path}`, async ({ page }) => {
     if (path === "/builder/") await seedCV(page, sampleCV());
     await page.goto(path);
@@ -148,6 +148,23 @@ test("privacy page erases all locally stored data after confirmation", async ({ 
   expect(keys).toEqual([]);
   await page.goto("/builder/");
   await expect(fullNameField(page)).toHaveValue("");
+});
+
+test("the terms and the privacy notice name the operator and link to each other", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Terms" }).click();
+  await expect(page).toHaveURL(/\/terms\/$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Terms of use" })).toBeVisible();
+  const main = page.getByRole("main");
+  await expect(main.getByText(/run by Fadhlan/)).toBeVisible();
+  await expect(main.getByRole("link", { name: "fadhlanbanin@gmail.com" }).first()).toHaveAttribute(
+    "href",
+    "mailto:fadhlanbanin@gmail.com",
+  );
+  await main.getByRole("link", { name: "privacy notice" }).click();
+  await expect(page).toHaveURL(/\/privacy\/$/);
+  await expect(page.getByRole("main").getByText(/Compare with a job ad/)).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "terms of use" })).toHaveAttribute("href", "/terms/");
 });
 
 test("the landing page offers to continue when documents are saved", async ({ page }) => {

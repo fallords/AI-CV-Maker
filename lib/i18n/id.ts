@@ -14,6 +14,7 @@ const id: Dictionary = {
     builder: "Pembuat CV",
     help: "Bantuan",
     privacy: "Privasi",
+    terms: "Syarat",
     language: "Bahasa antarmuka",
     skip: "Langsung ke konten utama",
     menu: "Navigasi utama",
@@ -365,14 +366,86 @@ const id: Dictionary = {
       },
     ],
   },
+  legalLinks: {
+    privacy: "pemberitahuan privasi",
+    terms: "syarat penggunaan",
+  },
+  terms: {
+    title: "Syarat penggunaan",
+    updated: "Terakhir diperbarui: Desember 2026",
+    sections: [
+      {
+        title: "Tentang syarat ini",
+        body: [
+          "Syarat ini berlaku saat Anda menggunakan Free AI CV Maker. Dengan menggunakan situs ini, Anda menyetujuinya. Jika tidak setuju, mohon jangan menggunakannya.",
+          "Free AI CV Maker dikelola oleh {operator} (disebut “kami” dalam syarat ini). Anda bisa menghubungi kami di {email}.",
+        ],
+      },
+      {
+        title: "Layanan apa ini",
+        body: [
+          "Alat gratis untuk menulis CV dan surat lamaran di browser, lalu mengunduhnya sebagai PDF, Word, teks biasa, atau JSON. Tidak ada akun, tidak ada langganan, dan tidak ada biaya untuk mengunduh.",
+          "Kami dapat mengubah, menghentikan sementara, atau menghentikan situs ini kapan saja. Karena dokumen Anda disimpan di browser Anda sendiri, simpan salinan dari dokumen yang Anda perlukan, misalnya cadangan JSON.",
+        ],
+      },
+      {
+        title: "Konten Anda",
+        body: [
+          "Apa yang Anda tulis tetap milik Anda. Kami tidak menerimanya dan tidak mengklaim hak apa pun atasnya.",
+          "Anda bertanggung jawab atas isi CV dan surat lamaran Anda. Pastikan semuanya akurat dan benar, termasuk tanggal, kualifikasi, dan hasil kerja.",
+          "Contoh kalimat, pemeriksaan CV, dan perbandingan dengan lowongan hanyalah saran. Fitur-fitur ini tidak bisa menilai seberapa kuat pengalaman Anda, dan tidak menjamin Anda dipanggil wawancara atau diterima kerja.",
+        ],
+      },
+      {
+        title: "Menggunakan situs dengan wajar",
+        body: [
+          "Jangan gunakan situs ini untuk melanggar hukum, menyamar sebagai orang lain, atau menyesatkan pemberi kerja. Jangan mencoba mengganggu, membebani, atau menyerang situs ini maupun layanan yang meng-hosting-nya.",
+        ],
+      },
+      {
+        title: "Data Anda",
+        body: [
+          "Dokumen Anda disimpan di browser Anda, bukan di server kami, dan iklan lowongan yang Anda tempel hanya dibaca di browser Anda. Halaman {privacy} menjelaskan apa yang disimpan, di mana, dan cara menghapusnya.",
+        ],
+      },
+      {
+        title: "Tanpa jaminan",
+        body: [
+          "Situs ini disediakan gratis dan apa adanya. Kami berusaha menjaganya tetap berfungsi dan akurat, tetapi kami tidak bisa menjamin situs ini selalu tersedia, bebas dari kesalahan, atau cocok untuk keperluan tertentu. Penyimpanan browser bisa terhapus, jadi simpanlah salinan Anda sendiri.",
+        ],
+      },
+      {
+        title: "Tanggung jawab",
+        body: [
+          "Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian apa pun yang timbul dari penggunaan situs ini, misalnya dokumen yang hilang atau lamaran yang terlewat. Tidak ada isi syarat ini yang menghapus hak yang diberikan hukum di tempat Anda tinggal.",
+        ],
+      },
+      {
+        title: "Perubahan syarat ini",
+        body: [
+          "Kami dapat memperbarui syarat ini. Tanggal di bagian atas menunjukkan kapan terakhir diubah. Jika Anda tetap menggunakan situs ini setelah ada perubahan, berarti Anda menerima syarat yang baru.",
+        ],
+      },
+      {
+        title: "Pertanyaan",
+        body: ["Jika ada pertanyaan tentang syarat ini, kirim email ke {email}."],
+      },
+    ],
+  },
   privacy: {
     title: "Pemberitahuan privasi",
-    updated: "Terakhir diperbarui: Oktober 2026",
+    updated: "Terakhir diperbarui: Desember 2026",
     sections: [
       {
         title: "Ringkasan",
         body: [
-          "Free AI CV Maker tidak memiliki akun pengguna, basis data, iklan, maupun analitik. CV dan surat lamaran yang Anda tulis diproses di browser dan hanya disimpan di perangkat Anda.",
+          "Free AI CV Maker tidak memiliki akun pengguna, basis data, iklan, maupun analitik, dan tidak menggunakan cookie. CV dan surat lamaran yang Anda tulis diproses di browser dan hanya disimpan di perangkat Anda.",
+        ],
+      },
+      {
+        title: "Siapa pengelola situs ini",
+        body: [
+          "Free AI CV Maker dikelola oleh {operator}. Jika ada pertanyaan tentang pemberitahuan ini atau privasi Anda, kirim email ke {email}.",
         ],
       },
       {
@@ -389,6 +462,7 @@ const id: Dictionary = {
         body: [
           "Saat situs ini dimuat, file aplikasinya diambil dari penyedia hosting (misalnya Vercel). Seperti penyedia hosting pada umumnya, penyedia ini dapat menyimpan log teknis standar seperti alamat IP dan jenis browser.",
           "Isi CV dan surat lamaran Anda tidak dikirim ke mana pun. Pemeriksaan CV juga berjalan di browser Anda. File PDF dibuat oleh fungsi cetak di browser Anda sendiri.",
+          "Iklan lowongan yang Anda tempel di “Bandingkan dengan lowongan” hanya dibaca di browser Anda. Iklan itu tidak disimpan atau dikirim ke mana pun, dan hilang saat Anda meninggalkan halaman.",
           "File Word, teks biasa, dan JSON dibuat di browser Anda dan langsung diunduh ke perangkat Anda.",
         ],
       },
@@ -396,6 +470,18 @@ const id: Dictionary = {
         title: "Fitur AI opsional",
         body: [
           "Fitur AI tidak aktif kecuali pengelola situs ini mengaktifkannya. Jika fitur ini aktif, tombol AI akan selalu meminta persetujuan eksplisit Anda sebelum mengirim teks tertentu yang ditampilkan kepada Anda ke layanan AI yang telah diatur. Tanpa persetujuan itu tidak ada yang dikirim, dan saran baru diterapkan setelah Anda meninjaunya.",
+        ],
+      },
+      {
+        title: "Hak Anda",
+        body: [
+          "Kami tidak pernah menerima CV atau surat lamaran Anda, jadi kami tidak menyimpan salinan apa pun yang bisa kami tunjukkan, perbaiki, atau hapus. Anda memegang kendali penuh atas dokumen itu di browser Anda. Untuk permintaan lain, misalnya tentang log teknis penyedia hosting, kirim email ke {email}.",
+        ],
+      },
+      {
+        title: "Perubahan pemberitahuan ini",
+        body: [
+          "Jika pemberitahuan ini berubah, tanggal di bagian atas akan diperbarui. Halaman {terms} menjelaskan aturan lain untuk menggunakan situs ini.",
         ],
       },
       {
