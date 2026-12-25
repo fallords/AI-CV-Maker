@@ -74,4 +74,3 @@ Notes for Claude about this project and its owner. Read them at the start of eve
 - **Open items:**
   - Next.js was upgraded to 16.4.6 (pinned) to fix the 16.4.0 security advisories; `npm audit` reported 0 vulnerabilities after the upgrade. Check `npm audit --omit=dev` again before releases.
   - The English CTA "Create Your Free CV" is kept verbatim on purpose (from the original brief).
-  - The e2e test "two tabs with the same document never overwrite each other silently" (`tests/e2e/tabs.spec.ts`) is timing-sensitive: it can fail on a slow machine, on `main` too, because tab two autosaves (600 ms) before tab one's Save lands.
