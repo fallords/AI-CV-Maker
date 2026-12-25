@@ -13,6 +13,14 @@ async function storedTitle(page: Page): Promise<string> {
   return raw ? JSON.parse(raw).data.personal.title : "";
 }
 
+/**
+ * Stops `page`'s timers (it needs `page.clock.install()`) until `page.clock.resume()`. The
+ * clock is still running while this is sent, so it pauses a moment ahead of the page's time.
+ */
+async function holdClock(page: Page): Promise<void> {
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 500));
+}
+
 test("two tabs with the same document never overwrite each other silently", async ({ context }) => {
   const one = await context.newPage();
   // Only the first tab seeds: both tabs share this origin's localStorage.
@@ -20,6 +28,9 @@ test("two tabs with the same document never overwrite each other silently", asyn
   await one.goto("/builder/");
   await expect(titleField(one)).toHaveValue("Data Analyst");
   const two = await context.newPage();
+  // Tab two's clock is held still while it has unsaved changes, so its autosave (a timer)
+  // can't run before tab one's save lands, however slow the machine is.
+  await two.clock.install();
   await two.goto("/builder/");
   await expect(titleField(two)).toHaveValue("Data Analyst");
 
@@ -30,14 +41,16 @@ test("two tabs with the same document never overwrite each other silently", asyn
   await expect(two.getByTestId("conflict-notice")).toHaveCount(0);
 
   // Tab two has unsaved changes when tab one saves again: tab two doesn't overwrite it.
+  await holdClock(two);
   await titleField(two).fill("Title from tab two");
   await one.getByRole("button", { name: "Save", exact: true }).click();
   const conflict = two.getByTestId("conflict-notice");
   await expect(conflict).toBeVisible();
   await expect(conflict).toContainText("“Alex Example” was changed in another tab or window");
-  await two.waitForTimeout(1000); // longer than the autosave delay
+  await two.clock.runFor(1000); // longer than the autosave delay: tab two's autosave runs now
   expect(await storedTitle(two)).toBe("Title from tab one");
   await expect(two.getByTestId("save-status")).toContainText("Not saved");
+  await two.clock.resume();
 
   // "Keep mine" saves tab two's version, and the idle tab one follows.
   await conflict.getByRole("button", { name: "Keep mine" }).click();
@@ -46,10 +59,13 @@ test("two tabs with the same document never overwrite each other silently", asyn
   await expect(titleField(one)).toHaveValue("Title from tab two");
 
   // Same again, this time loading the other tab's version.
+  await holdClock(two);
   await fullNameField(two).fill("Name from tab two");
   await titleField(one).fill("Newer title from tab one");
   await one.getByRole("button", { name: "Save", exact: true }).click();
   await expect(conflict).toBeVisible();
+  await two.clock.runFor(1000);
+  await two.clock.resume();
   await conflict.getByRole("button", { name: "Load the newer version" }).click();
   await expect(titleField(two)).toHaveValue("Newer title from tab one");
   await expect(fullNameField(two)).toHaveValue("Alex Example");
