@@ -19,24 +19,12 @@ const THUMB_W = A4_PX * THUMB_SCALE;
 const THUMB_H = Math.round(1122.5 * THUMB_SCALE);
 
 const container = "mx-auto w-full max-w-6xl px-4";
-/** Ink link with an ink underline; reads on kraft and on paper. */
+/** Ink link with a grey underline that turns ink on hover; reads on the table and on paper. */
 const textLink =
-  "font-medium text-fg underline decoration-1 underline-offset-4 hover:decoration-2";
-/** A sheet lying on the darker folder board: a deeper shadow so it lifts off the band. */
-const paperOnBoard =
-  "overflow-hidden bg-paper shadow-[0_2px_0_rgb(58_42_28/0.5),0_18px_36px_-16px_rgb(30_20_10/0.8)]";
-/** From sm up the sheets lie on the board slightly askew, like papers spread out; never in the phone strip. */
-const LAY: Record<(typeof TEMPLATE_IDS)[number], string> = {
-  "ats-minimal": "sm:-rotate-[1.6deg]",
-  "modern-professional": "sm:rotate-[1deg] lg:mt-6",
-  graduate: "sm:-rotate-[0.6deg]",
-};
-/** The captions share one line across the row: the gap above each one makes up for its sheet's drop. */
-const CAPTION: Record<(typeof TEMPLATE_IDS)[number], string> = {
-  "ats-minimal": "mt-5 lg:mt-11",
-  "modern-professional": "mt-5",
-  graduate: "mt-5 lg:mt-11",
-};
+  "font-medium text-fg underline decoration-accent-line decoration-1 underline-offset-[5px] hover:decoration-fg";
+/** Section headings: the serif at display size. */
+const sectionTitle =
+  "font-display text-[2.25rem] leading-[1.04] font-medium tracking-[-0.02em] text-balance text-fg sm:text-[3rem]";
 const panelText = "text-base leading-[1.55] text-pretty text-fg-body";
 
 /**
@@ -67,20 +55,20 @@ export function LandingContent() {
 
   return (
     <main id="main" className="flex-1">
-      {/* Hero: what it is and the CTA on the left, the folder on the right. On phones the
-          folder follows the CTA and the facts come last. */}
+      {/* Hero: what it is and the CTA on the left, the proof sheet on the right. On phones the
+          sheet follows the CTA and the facts come last. */}
       <section aria-labelledby="hero-title">
         <div
-          className={`${container} grid gap-y-12 pt-8 pb-16 sm:pt-14 sm:pb-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-14`}
+          className={`${container} grid gap-y-12 pt-10 pb-16 sm:pt-16 sm:pb-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-14`}
         >
           <div className="lg:col-start-1 lg:row-start-1">
             <h1
               id="hero-title"
-              className="max-w-[13ch] text-[2.5rem] leading-[0.98] font-extrabold tracking-[-0.015em] text-balance text-fg [font-stretch:125%] sm:text-[3.5rem] xl:text-[4rem]"
+              className="font-display max-w-[12ch] text-[2.875rem] leading-[1] font-medium tracking-[-0.028em] text-balance text-fg sm:text-[4rem] xl:text-[4.75rem]"
             >
               {l.title}
             </h1>
-            <p className="mt-6 max-w-[44ch] text-lg leading-[1.55] text-pretty text-fg">
+            <p className="mt-7 max-w-[44ch] text-lg leading-[1.55] text-pretty text-fg-body sm:text-[19px]">
               {l.subtitle}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
@@ -113,61 +101,33 @@ export function LandingContent() {
             <HeroFolder />
           </div>
 
-          {/* The small print: a slip of paper on the desk, ticked in stamp red. */}
+          {/* The small print: four facts in two columns under an ink rule. */}
           <div className="lg:col-start-1 lg:row-start-2 lg:self-end">
-            <div className="max-w-[26rem] bg-paper px-6 pt-5 pb-6 shadow-[0_1px_0_var(--color-kraft-deep),0_10px_24px_-14px_rgb(58_42_28/0.7)] lg:-rotate-[1.2deg]">
-              <h2 className="font-display text-lg font-bold text-fg">
-                {l.factsTitle}
-              </h2>
-              <ul className="mt-4 space-y-3">
-                {l.facts.map((fact) => (
-                  <li
-                    key={fact.title}
-                    className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 20 20"
-                      className="mt-0.5 size-5 text-stamp"
-                    >
-                      <path
-                        d="M3.5 10.5l4.2 4.2L16.5 5"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <p className="text-[15px] leading-snug text-fg-body">
-                      <span className="font-semibold text-fg">
-                        {fact.title}.
-                      </span>{" "}
-                      {fact.body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <h2 className="text-sm font-semibold text-fg">{l.factsTitle}</h2>
+            <ul className="mt-3 grid gap-x-8 gap-y-5 border-t border-fg pt-5 sm:grid-cols-2">
+              {l.facts.map((fact) => (
+                <li key={fact.title}>
+                  <p className="text-[15px] leading-snug font-semibold text-fg">{fact.title}</p>
+                  <p className="mt-1 text-[15px] leading-snug text-pretty text-fg-muted">{fact.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Templates: three sheets, each under its folder tab. */}
+      {/* Templates: three whole pages laid side by side on white paper. */}
       <section
         id="templates"
-        className="scroll-mt-4 bg-kraft-deep text-white"
+        className="scroll-mt-4 border-y border-line-strong bg-surface"
         aria-labelledby="templates-title"
       >
         <div className={`${container} pt-14 pb-16 sm:pt-20 sm:pb-24`}>
           <div className="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end">
-            <h2
-              id="templates-title"
-              className="max-w-[14ch] text-[2rem] leading-[1.02] font-extrabold tracking-[-0.01em] text-balance [font-stretch:125%] sm:text-[2.75rem]"
-            >
+            <h2 id="templates-title" className={`${sectionTitle} max-w-[18ch]`}>
               {l.templatesTitle}
             </h2>
-            <p className="max-w-[52ch] text-lg leading-[1.55] text-pretty">
+            <p className="max-w-[52ch] text-lg leading-[1.55] text-pretty text-fg-body">
               {l.templatesBody}
             </p>
           </div>
@@ -175,7 +135,7 @@ export function LandingContent() {
           <ul
             tabIndex={stripScrolls ? 0 : undefined}
             aria-label={stripScrolls ? l.templatesTitle : undefined}
-            className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pt-1 pb-3 focus-visible:outline-white sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 lg:grid-cols-3 lg:gap-x-12 focus-visible:outline-offset-[-2px]!"
+            className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pt-1 pb-3 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 lg:grid-cols-3 lg:gap-x-12 focus-visible:outline-offset-[-2px]!"
           >
             {TEMPLATE_IDS.map((id) => (
               <li
@@ -183,12 +143,9 @@ export function LandingContent() {
                 className="shrink-0 snap-start"
                 style={{ width: THUMB_W }}
               >
-                <div className={LAY[id]}>
-                  <h3 className="inline-flex min-h-9 items-center rounded-t-[6px] bg-kraft px-3 text-sm font-semibold text-fg">
-                    {t.templates[id].name}
-                  </h3>
+                <div>
                   <div
-                    className={paperOnBoard}
+                    className="overflow-hidden bg-paper shadow-sheet"
                     style={{ width: THUMB_W, height: THUMB_H }}
                     aria-hidden="true"
                     inert
@@ -206,7 +163,10 @@ export function LandingContent() {
                     </div>
                   </div>
                 </div>
-                <p className={`${CAPTION[id]} text-base leading-[1.5] text-pretty`}>
+                <h3 className="font-display mt-6 text-[21px] leading-tight font-semibold text-fg">
+                  {t.templates[id].name}
+                </h3>
+                <p className="mt-2 text-base leading-[1.5] text-pretty text-fg-muted">
                   {t.templates[id].description}
                 </p>
               </li>
@@ -220,23 +180,15 @@ export function LandingContent() {
         className={`${container} grid gap-x-16 gap-y-10 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]`}
       >
         <div>
-          <h2
-            id="faq-title"
-            className="text-[2rem] leading-[1.02] font-extrabold tracking-[-0.01em] text-fg [font-stretch:125%] sm:text-[2.75rem]"
-          >
+          <h2 id="faq-title" className={sectionTitle}>
             {l.faqTitle}
           </h2>
-          <section
-            aria-labelledby="privacy-title"
-            className="mt-8 max-w-[24rem] bg-paper p-5 shadow-[0_1px_0_var(--color-kraft-deep),0_10px_24px_-14px_rgb(58_42_28/0.7)]"
-          >
-            <h3
-              id="privacy-title"
-              className="inline-block rounded-[3px] border-2 border-stamp px-2 py-0.5 text-[15px] font-bold text-stamp [font-stretch:112%]"
-            >
+          {/* The privacy note, set off by an ink rule like the small print in the hero. */}
+          <section aria-labelledby="privacy-title" className="mt-10 max-w-[24rem] border-t border-fg pt-5">
+            <h3 id="privacy-title" className="text-[15px] font-semibold text-fg">
               {l.privacyTitle}
             </h3>
-            <p className="mt-3 text-[15px] leading-[1.55] text-pretty text-fg-body">
+            <p className="mt-2 text-[15px] leading-[1.55] text-pretty text-fg-muted">
               {l.privacyBody}
             </p>
             <p className="mt-2 text-[15px]">
@@ -254,17 +206,17 @@ export function LandingContent() {
           aria-labelledby="faq-title"
           className={`${card} px-5 py-8 sm:px-12 sm:py-12`}
         >
-          <dl className="space-y-8">
+          <dl className="space-y-9">
             {l.faq.map((item) => (
               <div key={item.q}>
-                <dt className="font-display text-lg leading-snug font-semibold text-fg">
+                <dt className="font-display text-[21px] leading-snug font-semibold text-fg">
                   {item.q}
                 </dt>
                 <dd className={`mt-2 ${panelText}`}>{item.a}</dd>
               </div>
             ))}
             <div>
-              <dt className="font-display text-lg leading-snug font-semibold text-fg">
+              <dt className="font-display text-[21px] leading-snug font-semibold text-fg">
                 {l.aiFaq.q}
               </dt>
               <dd className={`mt-2 ${panelText}`}>

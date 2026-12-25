@@ -1,92 +1,127 @@
 /*
- * The landing page's folder demo (components/pages/HeroFolder.tsx). Global CSS stays loaded
+ * The landing page's proof sheet (components/pages/HeroFolder.tsx). Global CSS stays loaded
  * after navigating away, so every rule is scoped to `.hf`.
  *
- * Geometry: the folder back is kraft board; the white A4 sheet stands in it, and the
- * window above the front flap shows the top 60% of the sheet. The window's height comes
- * from its width (60% of the A4 ratio), so the folder needs no JS to have the right size.
- * The flap lies over the rest of the sheet and has the half-moon thumb cut real folders
- * have. Motion: see data-demo below; everything moving is opt-in under
- * prefers-reduced-motion: no-preference.
+ * Geometry: a whole A4 sheet (210 × 297) on the table, with a centimetre ruler above it,
+ * crop marks just outside its corners and, from lg up, proof notes in the margin to its
+ * right with leader lines running into the sheet. The frame keeps 22px clear on each side
+ * so the crop marks never leave the column. Motion: see data-demo below; everything moving
+ * is opt-in under prefers-reduced-motion: no-preference.
  */
 
-.hf-back {
-  background: var(--color-kraft-deep);
-  border-radius: 0 6px 3px 3px;
-  padding: 22px 10px 10px;
+.hf-frame {
+  position: relative;
+  margin: 30px 22px 0;
 }
 
-/* Holds the sheet and the flap, and cuts the sheet off at the flap's bottom edge. */
-.hf-stage {
-  position: relative;
+/* Cuts the sheet off at its own edges while it slides up into place. */
+.hf-clip {
   overflow: hidden;
 }
 
-/* 0.6 × 297/210 = 0.8486: the part of the sheet above the flap. */
 .hf-window {
   position: relative;
-  margin-inline: 14px;
-  aspect-ratio: 1000 / 849;
+  aspect-ratio: 210 / 297;
 }
 
 .hf-sheet {
   position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 210 / 297;
+  inset: 0;
   overflow: hidden;
   background: var(--color-paper);
-  box-shadow: 0 1px 0 rgb(74 48 25 / 0.5);
 }
 
-/* The flap: a kraft-deep board layer with the thumb cut, and the kraft face 2px lower with a
-   2px wider cut, so an even dark edge runs along the top and round the cut. drop-shadow
-   follows that shape and lets the flap lie on the sheet. */
-.hf-flap {
-  --hf-cut: 26px;
-  position: relative;
-  z-index: 1;
-  filter: drop-shadow(0 -1px 2px rgb(74 48 25 / 0.45));
-}
-.hf-flap-board,
-.hf-flap-face {
+/* One tick per centimetre, a longer one every five. */
+.hf-ruler {
   position: absolute;
-  inset: 0;
-  border-radius: 0 0 2px 2px;
-}
-.hf-flap-board {
-  background: var(--color-kraft-deep);
-  mask: radial-gradient(circle var(--hf-cut) at 50% -12px, transparent calc(100% - 0.5px), #000 100%);
-}
-.hf-flap-face {
-  top: 2px;
-  background: var(--color-kraft);
-  mask: radial-gradient(circle calc(var(--hf-cut) + 2px) at 50% -14px, transparent calc(100% - 0.5px), #000 100%);
-}
-
-@media (min-width: 640px) {
-  .hf-back {
-    padding: 28px 14px 14px;
-  }
-  .hf-window {
-    margin-inline: 26px;
-  }
-  .hf-flap {
-    --hf-cut: 32px;
-  }
+  inset: -18px 0 auto;
+  height: 9px;
+  background-image:
+    linear-gradient(to right, var(--color-table-ink) 0 1px, transparent 1px),
+    linear-gradient(to right, var(--color-table-ink) 0 1px, transparent 1px);
+  background-size:
+    calc(100% / 21 * 5) 9px,
+    calc(100% / 21) 5px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 4px;
+  opacity: 0.55;
 }
 
-@media (forced-colors: active) {
-  .hf-flap-board,
-  .hf-flap-face {
-    mask: none;
-  }
+.hf-crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--color-table-ink);
+}
+.hf-crop[data-corner="tl"] {
+  left: -18px;
+  top: -18px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+.hf-crop[data-corner="tr"] {
+  right: -18px;
+  top: -18px;
+  border-left-width: 1px;
+  border-bottom-width: 1px;
+}
+.hf-crop[data-corner="bl"] {
+  left: -18px;
+  bottom: -18px;
+  border-right-width: 1px;
+  border-top-width: 1px;
+}
+.hf-crop[data-corner="br"] {
+  right: -18px;
+  bottom: -18px;
+  border-left-width: 1px;
+  border-top-width: 1px;
+}
+
+/*
+ * Proof notes in the right margin (lg up). Each note sits at --y down the sheet; its leader
+ * runs left across the gap and 44px into the sheet, ending in a small ring.
+ */
+.hf-notes {
+  --hf-gap: 22px;
+  position: relative;
+  list-style: none;
+}
+.hf-note {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  right: 0;
+  color: var(--color-proof);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.hf-note::before {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  right: calc(100% + 6px);
+  width: calc(var(--hf-gap) + 44px);
+  border-top: 1px solid var(--color-proof);
+}
+.hf-note::after {
+  content: "";
+  position: absolute;
+  top: calc(0.68em - 4px);
+  right: calc(100% + 6px + var(--hf-gap) + 44px);
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--color-proof);
+  border-radius: 50%;
+  background: var(--color-paper);
 }
 
 /*
  * The sequence. data-demo on .hf:
  *   pending  static HTML, before hydration
  *   still    reduced motion or no IntersectionObserver: the finished sheet, nothing moves
- *   armed    waiting for the folder to come into view: an empty sheet, sunk 24px
+ *   armed    waiting for the sheet to come into view: an empty sheet, sunk 24px
  *   playing  the sheet has slid up (a Web Animation in HeroFolder) and fills in
  *   done     the finished sheet
  */

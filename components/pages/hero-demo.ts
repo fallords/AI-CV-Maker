@@ -13,7 +13,7 @@
 import { filledCustomItems, filledItems, type CVData, type ListSection } from "@/lib/cv-schema";
 import { SECTION_LISTS, findCustomSection, isBuiltinSection, visibleSectionsInOrder } from "@/lib/cv-sections";
 
-/** Milliseconds. `slide` is the sheet rising out of the folder before anything is written. */
+/** Milliseconds. `slide` is the sheet rising into place before anything is written. */
 export const DEMO_TIMING = { slide: 320, char: 45, pause: 160, beat: 220 } as const;
 
 /** The whole sequence must end within this many milliseconds. */

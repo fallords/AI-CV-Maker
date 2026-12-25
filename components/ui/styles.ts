@@ -1,7 +1,7 @@
 /**
  * Shared Tailwind class sets so controls look and behave consistently (theme tokens in
- * app/globals.css). Corner radii follow the folder: paper sheets are square, panels 2px,
- * fields 3px, buttons 4px, folder tabs 6px on top.
+ * app/globals.css). Corner radii are a hierarchy: paper sheets are square, panels 2px,
+ * fields 3px, buttons 4px.
  */
 
 const base =
@@ -10,7 +10,7 @@ const base =
 export const btn = {
   /** Solid ink: the main action on a screen. */
   primary: `${base} bg-accent text-accent-fg hover:bg-accent-hover`,
-  /** White paper with an ink outline; reads on both kraft and paper. */
+  /** White paper with an ink outline; reads on both the table and paper. */
   secondary: `${base} border border-control-line bg-surface text-fg hover:border-fg hover:bg-overlay`,
   ghost: `${base} text-fg-muted hover:bg-overlay hover:text-fg`,
   danger: `${base} border border-danger-line bg-surface text-danger-text hover:border-danger-text hover:bg-danger-soft`,
@@ -32,5 +32,5 @@ export const inputClass = `${fieldBase} px-3`;
 export const selectChevron = "select-chevron pr-9";
 export const selectClass = `${fieldBase} pl-3 ${selectChevron}`;
 
-/** A sheet of working paper lying on the kraft folder. */
-export const card = "rounded-[2px] bg-surface shadow-[0_1px_0_var(--color-kraft-deep),0_2px_6px_-2px_rgb(74_48_25/0.35)]";
+/** A sheet of working paper lying on the table. */
+export const card = "shadow-sheet rounded-[2px] bg-surface";

@@ -42,7 +42,7 @@ export interface ChecksPanelProps {
 
 /** Round status dot before each finding (decorative; the level is also read out). */
 const DOT: Record<CheckLevel, string> = {
-  error: "bg-stamp",
+  error: "bg-proof",
   warning: "bg-warn-text",
   tip: "bg-fg-subtle",
 };
@@ -125,7 +125,7 @@ export function ChecksPanel({ cv, pages, onJump, result: given, jobAd, onJobAdCh
             {/* The score as a stamp on the paper. The meter below carries the value for assistive technology. */}
             <p aria-hidden="true" className="mt-2 flex items-center gap-3">
               <span
-                className="inline-flex min-w-[3.25rem] justify-center rounded-[3px] border-2 border-stamp px-2 py-1 font-display text-[36px] leading-none font-bold text-stamp tabular-nums"
+                className="inline-flex min-w-[3.25rem] justify-center rounded-[3px] border-2 border-proof px-2 py-1 font-display text-[36px] leading-none font-bold text-proof tabular-nums"
                 data-testid="checks-score"
               >
                 {score}

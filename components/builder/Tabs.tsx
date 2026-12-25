@@ -12,10 +12,10 @@ export interface TabSpec<T extends string> {
 }
 
 /**
- * Folder tabs (ARIA tabs pattern with a roving tabindex: arrow keys, Home and End move
- * between tabs and select them). The selected tab is white paper with a stamp-red edge and
- * joins the white panel below it; the others are the darker folder board. Put the tab list
- * directly on top of a `bg-surface` panel so the selected tab connects to it.
+ * Index tabs (ARIA tabs pattern with a roving tabindex: arrow keys, Home and End move
+ * between tabs and select them). Text on the table with a rule along the bottom; the
+ * selected tab is ink with a 2px ink bar on that rule. Put the tab list directly on top of
+ * the panel it controls.
  *
  * `segmented`: the same tabs drawn as a two-way switch on paper (ink outline, the selected
  * option filled with ink), for a choice that has no panel directly below it.
@@ -58,7 +58,7 @@ export function Tabs<T extends string>({
       ref={listRef}
       role="tablist"
       aria-label={label}
-      className={`flex ${segmented ? "rounded-[4px] border border-fg" : "items-end gap-1"} ${className}`}
+      className={`flex ${segmented ? "rounded-[4px] border border-fg" : "items-end gap-6 border-b border-line-strong"} ${className}`}
       onKeyDown={onKeyDown}
     >
       {tabs.map((tab) => {
@@ -78,10 +78,8 @@ export function Tabs<T extends string>({
                 ? `inline-flex min-h-10 flex-1 items-center justify-center gap-2 px-4 text-sm font-medium first:rounded-l-[3px] last:rounded-r-[3px] motion-safe:transition-colors motion-safe:duration-150 ${
                     active ? "bg-accent text-accent-fg" : "bg-surface text-fg hover:bg-overlay"
                   }`
-                : `inline-flex min-h-11 items-center gap-2 rounded-t-[6px] px-4 text-sm font-medium motion-safe:transition-colors motion-safe:duration-150 ${
-                    active
-                      ? "bg-surface text-fg shadow-[inset_0_3px_0_var(--color-stamp)]"
-                      : "bg-kraft-deep text-white hover:bg-[#7d5938]"
+                : `-mb-px inline-flex min-h-11 items-center gap-2 rounded-t-[2px] border-b-2 text-[15px] font-medium motion-safe:transition-colors motion-safe:duration-150 ${
+                    active ? "border-fg text-fg" : "border-transparent text-table-ink hover:border-line-strong hover:text-fg"
                   }`
             }
           >
