@@ -209,7 +209,7 @@ describe("preview", () => {
     });
     const { container } = render(<Harness doc={cvDoc("ats-minimal")} armed={false} />);
     expect(screen.getByText("A4, 3 pages")).toBeInTheDocument();
-    expect(screen.getByText("Page 2")).toHaveClass("text-stamp");
+    expect(screen.getByText("Page 2")).toHaveClass("text-proof");
     expect(screen.getByText("Page 3")).toBeInTheDocument();
 
     // The interface around the sheet has no dotted meta strings (the CV itself is the person's document).
@@ -229,7 +229,7 @@ describe("check score", () => {
       </I18nProvider>,
     );
     expect(screen.getByTestId("checks-score").textContent).toBe(String(score));
-    expect(screen.getByTestId("checks-score")).toHaveClass("text-stamp", "border-stamp");
+    expect(screen.getByTestId("checks-score")).toHaveClass("text-proof", "border-proof");
     const meter = screen.getByRole("meter", { name: "Score" });
     expect(meter).toHaveAttribute("aria-valuenow", String(score));
     expect(meter).toHaveAttribute("aria-valuetext", `${score} out of 100`);

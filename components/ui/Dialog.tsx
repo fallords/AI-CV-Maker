@@ -52,7 +52,7 @@ export function Dialog({
         e.preventDefault();
         onClose();
       }}
-      className="app-dialog no-print m-auto w-[min(92vw,32rem)] rounded-[2px] border-0 bg-raised p-0 text-fg shadow-[0_2px_0_var(--color-kraft-deep),0_18px_40px_-12px_rgb(30_34_41/0.45)]"
+      className="app-dialog no-print m-auto w-[min(92vw,32rem)] rounded-[2px] border-0 bg-raised p-0 text-fg shadow-[0_0_0_1px_rgb(22_24_28/0.08),0_24px_48px_-16px_rgb(22_24_28/0.45)]"
     >
       {open && (
         <>

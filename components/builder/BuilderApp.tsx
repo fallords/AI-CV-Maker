@@ -107,11 +107,11 @@ const BADGE: Record<ScoreBand, string> = {
   low: "border-danger-line text-danger-text",
 };
 
-/** Paper lying on the folder (components/ui/styles.ts `card`, without its radius). */
-const PAPER_SHADOW = "shadow-[0_1px_0_var(--color-kraft-deep),0_2px_6px_-2px_rgb(74_48_25/0.35)]";
-/** A slip of paper on the board with a stamp-red edge: error notices and the conflict banner. */
+/** Paper lying on the table (components/ui/styles.ts `card`, without its radius). */
+const PAPER_SHADOW = "shadow-sheet";
+/** A slip of paper on the table with a proof-red edge: error notices and the conflict banner. */
 const SLIP =
-  "rounded-[2px] bg-surface shadow-[inset_3px_0_0_var(--color-stamp),0_1px_0_var(--color-kraft-deep),0_2px_6px_-2px_rgb(74_48_25/0.35)]";
+  "shadow-sheet rounded-[2px] bg-surface inset-shadow-[3px_0_0_var(--color-proof)]";
 
 /** A notice as shown: `id` keys its entrance, `enter` is false for notices shown while the page loads. */
 type ShownNotice = Notice & { id: number; enter: boolean };
@@ -863,7 +863,7 @@ export function BuilderApp() {
               <span
                 aria-hidden="true"
                 className={`rounded-[3px] border px-1.5 text-sm leading-5 font-semibold tabular-nums ${
-                  editorTab === "check" ? BADGE[scoreBand(checkResult.score)] : "border-white/70 text-white"
+                  editorTab === "check" ? BADGE[scoreBand(checkResult.score)] : "border-line-strong text-table-ink"
                 }`}
                 data-testid="check-score-badge"
               >
@@ -1119,7 +1119,7 @@ export function BuilderApp() {
         )}
 
         {/*
-          Errors are a slip of paper with a stamp-red edge; info and success are a plain ink
+          Errors are a slip of paper with a proof-red edge; info and success are a plain ink
           line on the board, since the toolbar already shows the save state. Each new notice
           comes in (except the ones shown while the page loads).
         */}
@@ -1140,7 +1140,7 @@ export function BuilderApp() {
               <button
                 type="button"
                 className={`inline-flex min-h-10 shrink-0 items-center underline underline-offset-2 -my-2.5 ${
-                  notice.kind === "error" ? "text-fg-muted hover:text-fg" : "text-kraft-ink hover:text-fg"
+                  notice.kind === "error" ? "text-fg-muted hover:text-fg" : "text-table-ink hover:text-fg"
                 }`}
                 onClick={() => setNotice(null)}
               >
@@ -1160,9 +1160,9 @@ export function BuilderApp() {
             <h1 className="sr-only">{b.title}</h1>
             {loaded ? (
               <>
-                {/* Folder tabs on one sheet of paper: the selected tab joins the sheet below it. */}
-                <Tabs label={dt.editorTabs.label} tabs={editorTabs} selected={editorTab} onSelect={selectEditorTab} />
-                <div className={`rounded-tr-[2px] rounded-b-[2px] bg-surface px-4 pt-6 pb-2 sm:px-6 xl:px-8 ${PAPER_SHADOW}`}>
+                {/* Index tabs on the table, ruled off where the sheet begins. */}
+                <Tabs label={dt.editorTabs.label} tabs={editorTabs} selected={editorTab} onSelect={selectEditorTab} className="mb-3" />
+                <div className={`rounded-[2px] bg-surface px-4 pt-6 pb-2 sm:px-6 xl:px-8 ${PAPER_SHADOW}`}>
                   <div
                     id={`${ids}-panel-content`}
                     role="tabpanel"
@@ -1232,7 +1232,7 @@ export function BuilderApp() {
                 </div>
               </>
             ) : (
-              <p className="text-kraft-ink">{b.loading}</p>
+              <p className="text-table-ink">{b.loading}</p>
             )}
           </div>
           <div

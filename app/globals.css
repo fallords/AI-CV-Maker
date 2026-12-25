@@ -1,60 +1,64 @@
 @import "tailwindcss";
 
 /*
- * Website theme: the application folder. The page is kraft board, the work happens on
- * white paper, text is ink, and stamp red is kept for marks made on paper (the selected
- * folder tab, the CV check score, errors). Text on kraft is always ink or kraft-ink
- * (>= 5.3:1); muted greys are only used on paper. Control borders meet 3:1 on paper.
+ * Website theme: the proof sheet. The page is the light grey of a layout table, the work
+ * happens on white paper, text and actions are ink, and proof red is kept for marks a proof
+ * reader would make: notes on the hero sheet, the page break, the CV check score, errors.
+ * Every text colour here is >= 4.5:1 on both the table and paper; control borders meet 3:1.
  * The CV document further down keeps its own colours.
  */
 @theme {
-  /* The folder */
-  --color-kraft: #c29a6e; /* page ground (ink on it: 6.2:1) */
-  --color-kraft-deep: #8c6440; /* folder back, unselected tabs, footer (paper text on it: 5.2:1) */
-  --color-kraft-ink: #3a2a1c; /* secondary text on kraft (5.3:1) */
-  --color-stamp: #b3261e; /* marks on paper (6.5:1 on paper); never text on kraft */
+  /* The table */
+  --color-table: #e9eaec; /* page ground (ink on it: 15:1) */
+  --color-table-deep: #dcdee2; /* hover on the table, the phone strip of the templates */
+  --color-table-ink: #41464d; /* secondary text on the table (8:1) */
+  --color-proof: #c8102e; /* proof marks (5.8:1 on paper, 4.9:1 on the table) */
   /* Semantic surfaces */
-  --color-canvas: var(--color-kraft); /* page background */
+  --color-canvas: var(--color-table); /* page background */
   --color-surface: #ffffff; /* paper panels */
   --color-raised: #ffffff; /* inputs, menus, dialogs */
-  --color-overlay: #f1f0ed; /* hover on paper */
-  /* Lines (on paper) */
-  --color-line: #e3e0db;
-  --color-line-strong: #cbc6bf;
-  --color-control-line: #6e727a; /* form control borders: 4.8:1 on paper */
-  /* Text (on paper) */
-  --color-fg: #1e2229; /* ink */
-  --color-fg-body: #2a2e35;
-  --color-fg-muted: #5a5e66; /* 6.5:1 */
-  --color-fg-subtle: #676b73; /* 5.4:1 */
+  --color-overlay: #f2f3f5; /* hover on paper */
+  /* Lines */
+  --color-line: #e3e5e8; /* on paper */
+  --color-line-strong: #c9cdd3; /* rules on the table */
+  --color-control-line: #6e737b; /* form control borders: 4.8:1 on paper */
+  /* Text */
+  --color-fg: #16181c; /* ink */
+  --color-fg-body: #2c3036;
+  --color-fg-muted: #565b63; /* 6.9:1 on paper, 5.9:1 on the table */
+  --color-fg-subtle: #646972; /* 5.6:1 on paper */
   /* Ink is the action colour */
-  --color-accent: #1e2229; /* solid buttons, checked states */
-  --color-accent-hover: #363b44;
+  --color-accent: #16181c; /* solid buttons, checked states */
+  --color-accent-hover: #30343b;
   --color-accent-fg: #ffffff;
-  --color-accent-text: #1e2229; /* links, active nav, focus ring (6.2:1 on kraft, 16:1 on paper) */
-  --color-accent-soft: #f3f1ee; /* selected rows on paper */
-  --color-accent-line: #8a8e96; /* link underlines, outlines of selected items */
-  --color-accent-control: #1e2229; /* checkbox fill */
-  --color-steel: #6e727a;
+  --color-accent-text: #16181c; /* links, active nav, focus ring */
+  --color-accent-soft: #f2f3f5; /* selected rows on paper */
+  --color-accent-line: #8b9098; /* link underlines, outlines of selected items */
+  --color-accent-control: #16181c; /* checkbox fill */
+  --color-steel: #6e737b;
   /* Status */
-  --color-danger: #b3261e;
-  --color-danger-hover: #9a1f18;
-  --color-danger-text: #b3261e;
-  --color-danger-soft: #fcedeb;
-  --color-danger-line: #e5aea8;
+  --color-danger: #c8102e;
+  --color-danger-hover: #a20c25;
+  --color-danger-text: #c8102e;
+  --color-danger-soft: #fdecee;
+  --color-danger-line: #eba9b3;
   --color-warn-text: #7a4e00;
   --color-warn-soft: #fff4da;
   --color-warn-line: #e1bf74;
   /* The CV preview sheet */
   --color-paper: #ffffff;
 
+  /* A sheet of paper lying on the table: a hairline edge and a soft, low shadow (shadow-sheet). */
+  --shadow-sheet: 0 0 0 1px rgb(22 24 28 / 0.07), 0 1px 2px rgb(22 24 28 / 0.06), 0 14px 32px -18px rgb(22 24 28 / 0.32);
+
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, "Noto Sans",
     "Liberation Sans", sans-serif;
   --font-serif: Georgia, Cambria, "Times New Roman", "Noto Serif", "Liberation Serif", serif;
-  /* Website UI type: Archivo (self-hosted variable font with a width axis, see app/layout.tsx).
-     --font-sans above stays the CV document font so CV output is unchanged. */
-  --font-ui: "Archivo Variable", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-ui);
+  /* Website UI type (self-hosted, see app/layout.tsx): Schibsted Grotesk for text and controls,
+     Source Serif 4 (optical sizes) for headings. --font-sans above stays the CV document font. */
+  --font-ui: "Schibsted Grotesk Variable", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-display: "Source Serif 4 Variable", Georgia, Cambria, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
@@ -69,10 +73,13 @@ body {
   font-feature-settings: "kern", "liga";
 }
 
-/* Headings set in Archivo's wider cut; the hero goes further (font-stretch 125%). */
+/* Headings: the serif with its optical size following the font size. */
 .font-display {
-  font-stretch: 112%;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
 }
+
 
 ::selection {
   background: var(--color-accent);

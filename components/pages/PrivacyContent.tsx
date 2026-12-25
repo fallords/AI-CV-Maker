@@ -7,9 +7,9 @@ import { useI18n } from "@/lib/i18n";
 import { eraseAllLocalData } from "@/lib/storage";
 import { LegalText } from "./LegalText";
 
-/** The title sits on the kraft folder; the notice is on one sheet of paper. */
+/** The title sits on the table; the notice is on one sheet of paper. */
 const pageTitle =
-  "max-w-[22ch] text-4xl leading-[1.08] font-extrabold tracking-[-0.01em] text-balance text-fg max-sm:[font-stretch:112%] sm:[font-stretch:125%]";
+  "font-display max-w-[22ch] text-[2.5rem] leading-[1.05] font-medium tracking-[-0.02em] text-balance text-fg sm:text-[3.25rem]";
 const h2Class = "font-display text-[21px] leading-snug font-semibold text-fg";
 const prose = "text-base leading-[1.55] text-pretty text-fg-body";
 
@@ -23,7 +23,7 @@ export function PrivacyContent() {
   return (
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 pb-20 sm:pt-14 sm:pb-28">
       <h1 className={pageTitle}>{p.title}</h1>
-      <p className="mt-3 text-base text-kraft-ink">{p.updated}</p>
+      <p className="mt-3 text-base text-table-ink">{p.updated}</p>
       <div className={`${card} mt-10 max-w-[46rem] px-5 py-8 sm:px-12 sm:py-12`}>
         <div className="space-y-12">
           {p.sections.map((s, i) => (
