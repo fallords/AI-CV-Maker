@@ -5,6 +5,7 @@ import { ConfirmDialog } from "@/components/ui/Dialog";
 import { btn, card } from "@/components/ui/styles";
 import { useI18n } from "@/lib/i18n";
 import { eraseAllLocalData } from "@/lib/storage";
+import { LegalText } from "./LegalText";
 
 /** The title sits on the kraft folder; the notice is on one sheet of paper. */
 const pageTitle =
@@ -31,7 +32,7 @@ export function PrivacyContent() {
               <div className="mt-3 space-y-3">
                 {s.body.map((para) => (
                   <p key={para} className={prose}>
-                    {para}
+                    <LegalText text={para} links={t.legalLinks} />
                   </p>
                 ))}
                 {/* The last section is "Deleting your data": its text points to this button. */}

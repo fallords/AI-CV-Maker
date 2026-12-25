@@ -116,7 +116,7 @@ commands and the same security headers as `public/_headers` (Vercel does not rea
 1. Open <https://vercel.com/new> and sign in with GitHub.
 2. Import the `AI-CV-Maker` repository. Vercel detects Next.js; keep the defaults (install `npm ci`, build
    `npm run build`, both come from `vercel.json`). No environment variables are required.
-3. Optional environment variables: `NEXT_PUBLIC_CONTACT_EMAIL` (footer contact) and `NEXT_PUBLIC_AI_PROXY_URL`
+3. Optional environment variables: `NEXT_PUBLIC_CONTACT_EMAIL` (overrides the footer contact from `lib/site.ts`) and `NEXT_PUBLIC_AI_PROXY_URL`
    (see "Optional AI integration").
 4. Click **Deploy**. Vercel builds the production branch (`main` by default) and gives you a `*.vercel.app` URL.
    Every push to `main` redeploys; other branches get preview URLs.
@@ -165,7 +165,7 @@ Notes:
 - `trailingSlash: true` emits `/builder/index.html` and so on, which Cloudflare Pages serves as `/builder/`. `out/404.html` is used automatically for unknown paths.
 - `public/_headers` is copied to `out/_headers` and applies a Content-Security-Policy and other security headers. The CSP allows `'unsafe-inline'` scripts because Next.js static export inlines its bootstrap data. It was checked in Chromium without violations.
 - No secrets are needed or committed. `.env*` files are git-ignored except `.env.example`.
-- Footer contact: set `NEXT_PUBLIC_CONTACT_EMAIL=you@your-domain.example` at build time (in the Cloudflare Pages build settings, in `.env.local`, or inline as `NEXT_PUBLIC_CONTACT_EMAIL=… npm run build`) and the footer shows "Contact: <address>" as a `mailto:` link. Without it the footer has no contact line, so no dummy address is ever shown. The value is inlined into the static HTML and JavaScript, so a change needs a rebuild and the address is public.
+- Footer contact: set `NEXT_PUBLIC_CONTACT_EMAIL=you@your-domain.example` at build time (in the Cloudflare Pages build settings, in `.env.local`, or inline as `NEXT_PUBLIC_CONTACT_EMAIL=… npm run build`) and the footer shows "Contact: <address>" as a `mailto:` link. Without it the footer uses the address in `lib/site.ts`, which the privacy notice and terms of use also show. The value is inlined into the static HTML and JavaScript, so a change needs a rebuild and the address is public.
 
 ## Data model and schema migrations
 

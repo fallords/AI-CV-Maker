@@ -13,6 +13,7 @@ const en = {
     builder: "CV Builder",
     help: "Help",
     privacy: "Privacy",
+    terms: "Terms",
     language: "Interface language",
     skip: "Skip to main content",
     menu: "Main navigation",
@@ -373,14 +374,86 @@ const en = {
       },
     ],
   },
+  legalLinks: {
+    privacy: "privacy notice",
+    terms: "terms of use",
+  },
+  terms: {
+    title: "Terms of use",
+    updated: "Last updated: December 2026",
+    sections: [
+      {
+        title: "About these terms",
+        body: [
+          "These terms apply when you use Free AI CV Maker. By using the website you agree to them. If you don’t agree, please don’t use it.",
+          "Free AI CV Maker is run by {operator} (“we” in these terms). You can reach us at {email}.",
+        ],
+      },
+      {
+        title: "What the service is",
+        body: [
+          "A free tool for writing a CV and cover letters in your browser and downloading them as PDF, Word, plain text or JSON. There’s no account, no subscription and no charge to download.",
+          "We may change, pause or stop the website at any time. As your documents are stored in your own browser, keep a copy of anything you need, for example a JSON backup.",
+        ],
+      },
+      {
+        title: "Your content",
+        body: [
+          "What you write stays yours. We don’t receive it or claim any rights over it.",
+          "You’re responsible for what your CV and cover letters say. Make sure everything in them is accurate and true, including dates, qualifications and results.",
+          "The example lines, the CV check and the job-ad comparison are suggestions only. They can’t judge how strong your experience is, and they don’t guarantee an interview or a job.",
+        ],
+      },
+      {
+        title: "Using the website fairly",
+        body: [
+          "Don’t use the website to break the law, to pretend to be someone else or to mislead an employer. Don’t try to disrupt, overload or attack the website or the service that hosts it.",
+        ],
+      },
+      {
+        title: "Your data",
+        body: [
+          "Your documents are stored in your browser, not on our servers, and the job ads you paste are only read in your browser. The {privacy} explains what is stored, where, and how to delete it.",
+        ],
+      },
+      {
+        title: "No guarantee",
+        body: [
+          "The website is provided free and as it is. We try to keep it working and accurate, but we can’t promise that it will always be available, free of errors or right for a particular purpose. Browser storage can be cleared, so keep your own copies.",
+        ],
+      },
+      {
+        title: "Liability",
+        body: [
+          "As far as the law allows, we aren’t liable for any loss that comes from using the website, such as lost documents or a missed application. Nothing in these terms takes away rights that the law where you live gives you.",
+        ],
+      },
+      {
+        title: "Changes to these terms",
+        body: [
+          "We may update these terms. The date at the top shows when they last changed. If you keep using the website after a change, you accept the updated terms.",
+        ],
+      },
+      {
+        title: "Questions",
+        body: ["If you have a question about these terms, email {email}."],
+      },
+    ],
+  },
   privacy: {
     title: "Privacy notice",
-    updated: "Last updated: October 2026",
+    updated: "Last updated: December 2026",
     sections: [
       {
         title: "Summary",
         body: [
-          "Free AI CV Maker has no user accounts, database, advertising or analytics. The CVs and cover letters you write are processed in your browser and stored only on your device.",
+          "Free AI CV Maker has no user accounts, database, advertising or analytics, and it doesn’t use cookies. The CVs and cover letters you write are processed in your browser and stored only on your device.",
+        ],
+      },
+      {
+        title: "Who runs this website",
+        body: [
+          "Free AI CV Maker is run by {operator}. If you have a question about this notice or your privacy, email {email}.",
         ],
       },
       {
@@ -397,6 +470,7 @@ const en = {
         body: [
           "When you load the website, its files come from the hosting provider (for example, Vercel). Like any web host, it may keep standard technical logs such as your IP address and browser type.",
           "The content of your CVs and cover letters isn’t sent anywhere. The CV check runs in your browser. PDF files are created by your own browser’s print function.",
+          "A job ad you paste into “Compare with a job ad” is only read in your browser. It isn’t saved or sent anywhere, and it’s gone when you leave the page.",
           "Word, plain text and JSON files are created in your browser and downloaded straight to your device.",
         ],
       },
@@ -404,6 +478,18 @@ const en = {
         title: "Optional AI features",
         body: [
           "AI features are off unless the operator of this website turns them on. When they are on, the AI button asks for your explicit consent every time, before it sends the specific text shown to you to the configured AI service. Nothing is sent without that consent, and a suggestion is only applied after you’ve reviewed it.",
+        ],
+      },
+      {
+        title: "Your rights",
+        body: [
+          "We never receive your CVs or cover letters, so we hold no copy that we could show you, correct or delete. You keep full control of them in your browser. For any other request, such as about the hosting provider’s technical logs, email {email}.",
+        ],
+      },
+      {
+        title: "Changes to this notice",
+        body: [
+          "If this notice changes, the date at the top is updated. The {terms} explain the other rules for using the website.",
         ],
       },
       {

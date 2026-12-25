@@ -11,6 +11,7 @@ Notes for Claude about this project and its owner. Read them at the start of eve
 
 ## The product
 - **What it is:** Free AI CV Maker, a free CV and cover-letter builder that runs entirely in the browser. There's no account and no backend: documents live in `localStorage`, and exports are PDF (browser print), Word, plain text and JSON. AI is off by default. See README.md.
+- **Legal pages:** `/privacy/` and `/terms/` (EN and ID). The operator (Fadhlan) and the public contact address live in `lib/site.ts`; the owner chose to publish that address. Update the "Last updated" dates in the i18n files when the text changes.
 - **Code:** GitHub `fallords/AI-CV-Maker`. It's hosted on Vercel (project `cv-maker`), which deploys `main` automatically.
 - **Stack:** Next.js 16 (App Router, `output: "export"`), React 19, TypeScript strict, Tailwind 4, Vitest, and Playwright + axe.
 - **Audience:** job seekers internationally. The UI is English-first, with Indonesian available. Copy uses British spelling and the curly apostrophe ’, and the Indonesian must read naturally.
