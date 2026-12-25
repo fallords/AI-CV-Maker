@@ -28,8 +28,8 @@ export function pageBreaks(height: number, marginYmm: number): number[] {
 }
 
 /**
- * Live, scaled A4 preview of a CV or cover letter: a white sheet lying on the folder.
- * Stamp-red dashed guides mark where printed pages will approximately break (the browser
+ * Live, scaled A4 preview of a CV or cover letter: a white sheet lying on the table.
+ * Proof-red dashed guides mark where printed pages will approximately break (the browser
  * may move whole entries to the next page). `onPagesChange` is called with the page count
  * whenever it changes. To keep the count right while the preview isn't shown, hide it
  * with `visibility: hidden` rather than `display: none` (a preview that isn't rendered
@@ -106,11 +106,11 @@ export function DocumentPreview({
   return (
     <div ref={outerRef} className="w-full">
       {/*
-        On the kraft board, so kraft-ink rather than a muted grey. As tall as the editor's
-        folder tabs, so the sheet lines up with the editor's sheet beside it.
+        On the table, so table-ink rather than a muted grey. As tall as the editor's index
+        tabs (with their 1px rule and the gap below), so the two sheets line up.
       */}
       <p
-        className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1 text-sm text-kraft-ink"
+        className="mb-3 flex min-h-[45px] flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1 text-sm text-table-ink"
         aria-live="polite"
       >
         {!empty && (
@@ -121,7 +121,7 @@ export function DocumentPreview({
         {photoHidden && <span>{t.builder.preview.atsPhotoNote}</span>}
       </p>
       <div
-        className="relative mx-auto overflow-hidden bg-paper shadow-[0_1px_0_var(--color-kraft-deep),0_2px_6px_-2px_rgb(74_48_25/0.35)]"
+        className="relative mx-auto overflow-hidden bg-paper shadow-sheet"
         style={{ width: PAGE_W * scale, height: height * scale }}
       >
         <div
@@ -144,10 +144,10 @@ export function DocumentPreview({
             <div
               key={y}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-stamp"
+              className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-proof"
               style={{ top: y }}
             >
-              <span className="absolute right-3 bottom-full bg-paper px-1.5 pb-0.5 text-[15px] leading-tight font-medium text-stamp">
+              <span className="absolute right-3 bottom-full bg-paper px-1.5 pb-0.5 text-[15px] leading-tight font-medium text-proof">
                 {fmt(t.builder.preview.pageGuide, { page: i + 2 })}
               </span>
             </div>

@@ -94,7 +94,7 @@ test("the phone toolbar is compact and still shows whether work is saved", async
 
   // Edit/Preview is a two-way switch on the toolbar's paper: the selected option is filled with ink.
   const edit = page.getByRole("tab", { name: "Edit" });
-  await expect(edit).toHaveCSS("background-color", "rgb(30, 34, 41)");
+  await expect(edit).toHaveCSS("background-color", "rgb(22, 24, 28)");
   await expect(page.getByRole("tab", { name: "Preview" })).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await edit.focus();
   await page.keyboard.press("ArrowRight");

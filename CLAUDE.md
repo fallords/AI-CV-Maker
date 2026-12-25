@@ -17,32 +17,36 @@ Notes for Claude about this project and its owner. Read them at the start of eve
 - **Audience:** job seekers internationally. The UI is English-first, with Indonesian available. Copy uses British spelling and the curly apostrophe ’, and the Indonesian must read naturally.
 
 ## Design (chosen by the owner, don't drift from it)
-- **Identity:** "the application folder".
-  - Kraft board as the page ground (`kraft` #C29A6E, `kraft-deep` #8C6440, `kraft-ink` #3A2A1C).
-  - White paper for work surfaces.
-  - Ink (#1E2229) for text and actions.
-  - Stamp red (#B3261E) only for marks on paper.
+- **Identity:** "the proof sheet" (direction A, chosen in December 2026 after the owner found the kraft folder looked amateur).
+  - Light grey layout table as the page ground (`table` #E9EAEC, `table-deep` #DCDEE2, `table-ink` #41464D for secondary text).
+  - White paper for work surfaces, with the `shadow-sheet` shadow.
+  - Ink (#16181C) for text and actions.
+  - Proof red (#C8102E) only for proof marks: hero margin notes, the page-break line, the CV check score, errors.
   - The tokens live in the `@theme` block of `app/globals.css`.
-- **Text on kraft:** only ink or kraft-ink. Muted greys and red are for paper only.
-- **Type:** Archivo variable, with the wider cut for headings. IBM Plex is only for CV documents.
-- **Radius:** a hierarchy, not one value: sheets 0, panels 2px, fields 3px, buttons 4px, folder tabs 6px on top.
-- **Folder tabs are the structural device:**
-  - landing template tabs;
-  - builder Content / Design / Check;
-  - Edit / Preview on phones.
+- **Type:**
+  - Source Serif 4 (`font-display`, optical sizes) for headings and the wordmark.
+  - Schibsted Grotesk for text and controls.
+  - IBM Plex is only for CV documents.
+- **Radius:** a hierarchy, not one value: sheets 0, panels 2px, fields 3px, buttons 4px.
+- **Structural devices:**
+  - The hero shows a whole A4 CV with a centimetre ruler, crop marks and red proof notes in the margin (`components/pages/HeroFolder.tsx`, `landing.css`).
+  - Index tabs are text with a 2px ink bar on a rule: the landing template tabs and builder Content / Design / Check.
+  - Edit / Preview on phones is a segmented switch.
+  - Facts and notes sit under a 1px ink rule.
 - **Avoid "AI-looking" defaults.** Use the frontend-design skill at `/mnt/skills/public/frontend-design/SKILL.md` when it is available. Things to stay away from:
-  - hairline-ruled tables;
   - identical rounded cards with grey shadows;
   - gradients and glow;
   - ALL-CAPS eyebrow labels;
   - "A · B" middle-dot strings;
   - mono labels;
   - "→" on links;
-  - scroll or page-load entrance animations.
-- **Motion:** one orchestrated moment (the landing folder demo), plus feedback for the person's own actions. Everything is gated on `prefers-reduced-motion`. The helpers are in `components/ui/motion.ts`, and the classes are in the "Motion" section of `globals.css`.
+  - scroll or page-load entrance animations;
+  - accenting one word of a headline.
+- **Motion:** one orchestrated moment (the hero sheet filling in), plus feedback for the person's own actions. Everything is gated on `prefers-reduced-motion`. The helpers are in `components/ui/motion.ts`, and the classes are in the "Motion" section of `globals.css`.
 - **Earlier directions the owner rejected** (don't bring them back):
   - dark "Doctor Doom" green;
-  - dark graphite with Prussian blue ("looks AI-made").
+  - dark graphite with Prussian blue ("looks AI-made");
+  - the kraft "application folder" (looked like a beginner's site).
 
 ## Working on it
 - **Local setup on the owner's computer:**
@@ -69,4 +73,5 @@ Notes for Claude about this project and its owner. Read them at the start of eve
   - Stop servers with `fuser -k <port>/tcp`, never `pkill -f`.
 - **Open items:**
   - Next.js was upgraded to 16.4.6 (pinned) to fix the 16.4.0 security advisories; `npm audit` reported 0 vulnerabilities after the upgrade. Check `npm audit --omit=dev` again before releases.
-  - A design review (frontend-design skill) and a code review were run after the folder redesign, accordion editor, job-ad comparison and example lines; their findings were fixed. The English CTA "Create Your Free CV" is kept verbatim on purpose (from the original brief).
+  - The English CTA "Create Your Free CV" is kept verbatim on purpose (from the original brief).
+  - The e2e test "two tabs with the same document never overwrite each other silently" (`tests/e2e/tabs.spec.ts`) is timing-sensitive: it can fail on a slow machine, on `main` too, because tab two autosaves (600 ms) before tab one's Save lands.

@@ -30,6 +30,7 @@ const id: Dictionary = {
       template: "Template",
       colour: "Warna",
       playAgain: "Putar lagi",
+      notes: ["Tertata di A4 selagi Anda mengetik", "Teks asli, bukan gambar", "Tanpa watermark dan tanpa logo kami"],
     },
     factsTitle: "Catatan kecil",
     facts: [

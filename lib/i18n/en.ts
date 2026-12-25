@@ -25,11 +25,13 @@ const en = {
     ctaPrimary: "Create Your Free CV",
     ctaSecondary: "See the templates",
     ctaContinue: "Continue with your saved documents",
-    /** The folder demo in the hero. Colour names come from `design.accent.names`. */
+    /** The proof sheet in the hero. Colour names come from `design.accent.names`. */
     folder: {
       template: "Template",
       colour: "Colour",
       playAgain: "Play again",
+      /** Proof notes in the sheet's margin, top to bottom (wide screens only). */
+      notes: ["Laid out on A4 as you type", "Real text, not a picture of it", "No watermark, and no logo of ours"],
     },
     /** Heading of the paper slip that lists the facts. */
     factsTitle: "The small print",
@@ -83,7 +85,7 @@ const en = {
   templates: {
     "ats-minimal": {
       name: "ATS Minimal",
-      /** On the landing page's folder tabs, where three names share a phone's width. */
+      /** On the landing page's template tabs, where three names share a phone's width. */
       short: "ATS Minimal",
       description: "For job portals and online application forms. It has one column and no photo.",
     },

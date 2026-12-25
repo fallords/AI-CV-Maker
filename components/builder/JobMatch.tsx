@@ -34,7 +34,7 @@ function KeywordList({
           {words.map((word) => (
             <li
               key={word.key}
-              className={`${TAG} ${tone === "matched" ? "border-fg text-fg" : "border-stamp text-fg-body"}`}
+              className={`${TAG} ${tone === "matched" ? "border-fg text-fg" : "border-proof text-fg-body"}`}
             >
               {word.term}
             </li>
